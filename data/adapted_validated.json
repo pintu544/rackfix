@@ -1,0 +1,620 @@
+[
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nError: listen EADDRINUSE: address already in use :::3000",
+    "completion": "**Root-cause class**: Port Conflict (Application trying to bind to a port already occupied by another process or a previous instance that hasn't fully shut down).\n\n**Evidence line**: `Error: listen EADDRINUSE: address already in use :::3000`\n\n**Exact fix**: Update your application code to listen on the environment variable `PORT` provided by Render instead of hardcoding `3000`.\n\n*If using Node.js/Express:*\n```javascript\nconst port = process.env.PORT || 3000;\napp.listen(port, () => {\n  console.log(`Listening on port ${port}`);\n});\n```\n*Note: If the code is already correct, this error often indicates a zombie process from a previous deployment; triggering a manual \"Redeploy\" from the Render dashboard usually clears the stuck port.*",
+    "class": "start-port-binding",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Build failed: Dockerfile error. COPY failed: file not found. Verify relative path exists in build context before copying.",
+    "completion": "**Root-cause class**: Missing Build Context File\n**Evidence line**: `COPY failed: file not found.`\n**Exact fix**: Ensure the file specified in the `COPY` instruction exists in your repository at the correct relative path, or update the `COPY` source path in your Dockerfile to match the file's actual location relative to the build context root.",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nUnsupported Node.js version: v18.17.0. Next.js requires >=18.18.0",
+    "completion": "**Root-cause class**: Runtime Version Mismatch\n\n**Evidence line**: `Unsupported Node.js version: v18.17.0. Next.js requires >=18.18.0`\n\n**Exact fix**: Update your `package.json` to include the following `engines` field to force Vercel to use a compatible Node.js version:\n```json\n\"engines\": {\n  \"node\": \">=18.18.0\"\n}\n```",
+    "class": "node-version",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Port 3000 is already in use. Cannot bind server to address 0.0.0.0.",
+    "completion": "**Root-cause class**: Port Conflict (Application attempting to bind to a port already occupied by Render's internal infrastructure or a previous instance).\n\n**Evidence line**: `Error: Port 3000 is already in use. Cannot bind server to address 0.0.0.0.`\n\n**Exact fix**: Update your application code or startup command to listen on the dynamic port provided by the `PORT` environment variable instead of hardcoding `3000`.\n*   **Node.js example**: Change `app.listen(3000)` to `app.listen(process.env.PORT || 3000)`.\n*   **Python/Flask example**: Change `app.run(port=3000)` to `app.run(port=int(os.environ.get(\"PORT\", 3000)))`.\n*   **Go example**: Use `os.Getenv(\"PORT\")` with a fallback, ensuring the server binds to that value.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nServer listening on http://localhost:8080\n==> No open ports detected on 0.0.0.0",
+    "completion": "Root-cause class: Network Binding Error\nEvidence line: `Server listening on http://localhost:8080`\nExact fix: Configure the server to listen on `0.0.0.0` using the platform-provided `PORT` environment variable (e.g., `process.env.PORT`) instead of hardcoding `localhost`.",
+    "class": "start-port-binding",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Build failed. Error: The provided 'buildCommand' is not recognized by the platform",
+    "completion": "Root-cause class: Configuration Error (Invalid Build Command)\nEvidence line: `Error: The provided 'buildCommand' is not recognized by the platform`\nExact fix: Remove the `buildCommand` property from `vercel.json` or clear the Build Command field in Vercel Project Settings to enable automatic framework detection. Alternatively, ensure the field is set to a valid shell command (e.g., `npm run build`).",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Could not find a version that satisfies the requirement requests==2.31.0 (from requirements.txt)",
+    "completion": "Root-cause class: Incompatible Python Runtime Version / Dependency Resolution Error\n\nEvidence line: `Error: Could not find a version that satisfies the requirement requests==2.31.0 (from requirements.txt)`\n\nExact fix: Set the Python runtime to version 3.9 or higher by creating a `runtime.txt` file in your project root with the content `python-3.9`, or by setting the `PYTHON_VERSION` environment variable to `3.9` in your Vercel Project Settings. If upgrading the runtime is not possible, update `requirements.txt` to use a flexible version range such as `requests>=2.31.0`. After making either change, redeploy.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nnpm error `npm ci` can only install when package.json and package-lock.json are in sync. Invalid: lock file's next@14.2.3 does not satisfy next@15.0.0",
+    "completion": "**Root-cause class**: Dependency Version Mismatch (Lock File Desynchronization)\n\n**Evidence line**: `Invalid: lock file's next@14.2.3 does not satisfy next@15.0.0`\n\n**Exact fix**: Run `npm install` locally to update the `package-lock.json` to match the `next@15.0.0` requirement in `package.json`, commit the updated lock file, and push to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Command \"npm run build\" exited with 1. Process exited with code 127",
+    "completion": "Root-cause class: Missing Build Dependency (Command Not Found)\nEvidence line: `Process exited with code 127`\nExact fix: Ensure all binaries referenced in your `package.json` \"build\" script (e.g., `next`, `vite`, or `tsc`) are listed in `dependencies` or `devDependencies`, then run `npm install`, commit the updated `package-lock.json`, clear the Vercel build cache, and redeploy.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Deployment failed: Port 3000 is already in use. Another process is binding to the expected port.",
+    "completion": "**Root-cause class**: Port Conflict / Resource Binding Error\n**Evidence line**: `Deployment failed: Port 3000 is already in use. Another process is binding to the expected port.`\n**Exact fix**: Update your application code or startup command to listen on the dynamic port provided by the `PORT` environment variable (e.g., `app.listen(process.env.PORT || 3000)`) instead of hardcoding port 3000.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Node.js version mismatch. Package.json requires 18.x, but environment is 14.x.",
+    "completion": "**Root-cause class**: Runtime Version Mismatch\n**Evidence line**: `Error: Node.js version mismatch. Package.json requires 18.x, but environment is 14.x.`\n**Exact fix**: In the Render dashboard, navigate to your service's **Environment** settings and add a new environment variable with the key `NODE_VERSION` and the value `18`.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Failed to deploy. Health check failed: GET /health returned 503 Service Unavailable",
+    "completion": "Root-cause class: Application Health Check Failure\nEvidence line: Health check failed: GET /health returned 503 Service Unavailable\nExact fix: Inspect your application logs for startup exceptions or dependency connection errors (e.g., database timeouts, missing environment variables). Fix the underlying code or configuration causing the `/health` endpoint to return 503, and ensure your server is listening on `0.0.0.0` and the port specified by the `PORT` environment variable.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Invalid build output: 'public' folder is missing.",
+    "completion": "**Root-cause class**: Misconfigured Build Output Directory\n**Evidence line**: `Error: Invalid build output: 'public' folder is missing.`\n**Exact fix**: Update your `vercel.json` or framework configuration to ensure the build command outputs static assets to a directory named `public`, or change the `outputDirectory` setting in `vercel.json` to match the actual folder name your build process generates (e.g., `dist` or `build`).",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Missing required environment variable: NEXT_PUBLIC_API_KEY",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Error: Missing required environment variable: NEXT_PUBLIC_API_KEY`\n\n**Exact fix**: Navigate to your project settings in the Vercel Dashboard, go to the **Environment Variables** section, add a new variable named `NEXT_PUBLIC_API_KEY` with your valid API key as the value, and trigger a new deployment.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nerror @vitejs/plugin-react@5.0.0: The engine \"node\" is incompatible with this module. Expected version \"^20.19.0 || >=22.12.0\". Got \"18.20.4\"",
+    "completion": "**Root-cause class**: Node.js Version Mismatch (Engine Incompatibility)\n\n**Evidence line**: `error @vitejs/plugin-react@5.0.0: The engine \"node\" is incompatible with this module. Expected version \"^20.19.0 || >=22.12.0\". Got \"18.20.4\"`\n\n**Exact fix**: Update your `package.json` to include a Vercel build configuration that forces Node.js 20 (or higher). Add the following block to your `package.json`:\n\n```json\n\"engines\": {\n  \"node\": \"20.x\"\n}\n```\n\n*Alternatively, if you cannot upgrade the Node version immediately, you must downgrade `@vitejs/plugin-react` to version 4.x in your `package.json`, as version 5.0.0 explicitly drops support for Node 18.*",
+    "class": "node-version",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nerror next@15.2.0: The engine \"node\" is incompatible. Expected \">=18.18.0\". Got \"16.20.2\"",
+    "completion": "**Root-cause class**: Node.js Version Mismatch\n\n**Evidence line**: `error next@15.2.0: The engine \"node\" is incompatible. Expected \">=18.18.0\". Got \"16.20.2\"`\n\n**Exact fix**: In your Render dashboard, go to **Settings > Environment Variables**, add a new variable with the key `NODE_VERSION` and the value `18.20.0` (or higher), then redeploy.",
+    "class": "node-version",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Node version 14.x is deprecated. Please update to Node 18 or higher in settings.",
+    "completion": "**Root-cause class**: Runtime Environment Misconfiguration (Deprecated Node Version)\n\n**Evidence line**: `Error: Node version 14.x is deprecated. Please update to Node 18 or higher in settings.`\n\n**Exact fix**: Update the `engines` field in your `package.json` to `\"node\": \">=18.0.0\"` or set the `NODE_VERSION` environment variable to `18` (or higher) in your Vercel Project Settings.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Runtime.UnhandledPromiseRejection: Error: Secret 'DATABASE_URL' is not defined in environment variables.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Runtime.UnhandledPromiseRejection: Error: Secret 'DATABASE_URL' is not defined in environment variables.`\n\n**Exact fix**: Navigate to your project settings in the Vercel Dashboard, go to the **Environment Variables** section, add a new variable named `DATABASE_URL` with your database connection string as the value, and trigger a new deployment (or redeploy the failed one) for the changes to take effect.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Failed to compile. Module not found: Can't resolve '@prisma/client' in '/var/task/node_modules'",
+    "completion": "Root-cause class: Missing Production Dependency\n\nEvidence line: `Module not found: Can't resolve '@prisma/client' in '/var/task/node_modules'`\n\nExact fix: Run `npm install @prisma/client` to add it to `dependencies` (not `devDependencies`) in `package.json`, and add `\"postinstall\": \"prisma generate\"` to the `scripts` section to ensure the client is built during the Vercel deployment.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Python ImportError: No module named 'psycopg2-binary'.",
+    "completion": "**Root-cause class**: Missing Dependency (Python package not installed in the deployment environment).\n\n**Evidence line**: `Error: Python ImportError: No module named 'psycopg2-binary'.`\n\n**Exact fix**: Add `psycopg2-binary` to your `requirements.txt` file and redeploy.\n```text\n# In requirements.txt\npsycopg2-binary==2.9.9\n```\n*(Note: Ensure you run `pip install -r requirements.txt` in your build command if not handled automatically by Render's Python blueprint).*",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nerror Your lockfile needs to be updated, but yarn was run with `--frozen-lockfile`.",
+    "completion": "**Root-cause class**: Dependency Lockfile Mismatch\n\n**Evidence line**: `error Your lockfile needs to be updated, but yarn was run with \\`--frozen-lockfile\\`.`\n\n**Exact fix**: Run `yarn install` locally to update your `yarn.lock` file, commit the updated file to your repository, and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: stderr: ModuleNotFoundError: No module named 'gunicorn'",
+    "completion": "**Root-cause class**: Missing Dependency  \n**Evidence line**: `stderr: ModuleNotFoundError: No module named 'gunicorn'`  \n**Exact fix**: Add `gunicorn` to your `requirements.txt` file (e.g., `gunicorn==21.2.0`) and redeploy.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nERR_PNPM_LOCKFILE_CONFIG_MISMATCH Cannot proceed with the frozen installation. The current \"patchedDependencies\" configuration doesn't match",
+    "completion": "Root-cause class: Dependency Lockfile Mismatch\n\nEvidence line: `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH Cannot proceed with the frozen installation. The current \"patchedDependencies\" configuration doesn't match`\n\nExact fix: Run `pnpm install` locally to synchronize the lockfile with your `package.json` patches, then commit the updated `pnpm-lock.yaml` (alongside `package.json`) and push to your repository to trigger the deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Build failed: Unexpected token 'export' in /app/src/utils.js",
+    "completion": "Root-cause class: Module System Mismatch (ESM syntax in CommonJS context)\nEvidence line: Error: Build failed: Unexpected token 'export' in /app/src/utils.js\nExact fix: Add `\"type\": \"module\"` to your `package.json` file, rename `/app/src/utils.js` to `/app/src/utils.mjs`, or replace the `export` statement with `module.exports`.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: The project is missing a required environment variable: NEXT_PUBLIC_STRIPE_KEY",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Error: The project is missing a required environment variable: NEXT_PUBLIC_STRIPE_KEY`\n\n**Exact fix**: Add the key `NEXT_PUBLIC_STRIPE_KEY` and its corresponding value in the **Environment Variables** section of your project settings on the Vercel Dashboard, then trigger a new deployment.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nError: No value found for config key 'AWS_SECRET_ACCESS_KEY' (environment variable missing)",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Error: No value found for config key 'AWS_SECRET_ACCESS_KEY' (environment variable missing)`\n\n**Exact fix**: Navigate to the Render Dashboard, select your service, go to the **Environment** tab, add a new variable named `AWS_SECRET_ACCESS_KEY`, paste your valid AWS secret key as the value, and redeploy the service.",
+    "class": "missing-env-var",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Invalid API Key provided. Please check your environment variables in the dashboard.",
+    "completion": "**Root-cause class**: Configuration Error (Invalid/Missing Environment Variable)\n\n**Evidence line**: `Error: Invalid API Key provided. Please check your environment variables in the dashboard.`\n\n**Exact fix**: Navigate to the Vercel Project Dashboard > **Settings** > **Environment Variables**, locate the specific API key variable (e.g., `API_KEY`), and update its value to the correct, active key. After saving, trigger a new deployment for the changes to take effect.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nmake: *** No targets specified and no makefile found. Stop.\n==> Build failed",
+    "completion": "**Root-cause class:** Build Command Misconfiguration (Missing Makefile)\n\n**Evidence line:** `make: *** No targets specified and no makefile found. Stop.`\n\n**Exact fix:** Update the **Build Command** in your Render service settings to the correct command for your language (e.g., `npm install`, `pip install -r requirements.txt`, or `go build`). Additionally, verify the **Root Directory** is correct if your app is in a subfolder, or ensure a `Makefile` is committed to the root of your repository.",
+    "class": "build-command-wrong",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Deployment timed out. Waiting for service to become healthy...",
+    "completion": "Root-cause class: Health Check Timeout (Port Binding Misconfiguration)\nEvidence line: Error: Deployment timed out. Waiting for service to become healthy...\nExact fix: Ensure your application binds to host `0.0.0.0` (instead of `localhost` or `127.0.0.1`) and uses the dynamic `PORT` environment variable provided by Render. For example, in Node.js: `app.listen(process.env.PORT || 10000, '0.0.0.0');`. Additionally, increase the 'Health Check Timeout' value in the Render service settings.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Build failed: Unexpected token 'export' in strict mode",
+    "completion": "Root-cause class: JavaScript Module System Mismatch (ESM vs. CommonJS)\nEvidence line: `Error: Build failed: Unexpected token 'export' in strict mode`\nExact fix: Add `\"type\": \"module\"` to your `package.json` file, or rename the file causing the error to use the `.mjs` extension.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Build failed: Python version 3.7 is no longer supported. Please upgrade to 3.8 or higher.",
+    "completion": "**Root-cause class**: Unsupported Runtime Version\n**Evidence line**: `Build failed: Python version 3.7 is no longer supported. Please upgrade to 3.8 or higher.`\n**Exact fix**: Update your `vercel.json` (or `runtime.txt`) to specify `\"python\": \"3.8\"` (or higher), or ensure your `requirements.txt`/project configuration aligns with a supported Python version.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nERR_PNPM_OUTDATED_LOCKFILE specifiers in the lockfile ({\"axios\":\"^1.6.0\"}) don't match specs in package.json ({\"axios\":\"^1.7.0\"})",
+    "completion": "**Root-cause class**: Lockfile/Dependency Mismatch\n\n**Evidence line**: `ERR_PNPM_OUTDATED_LOCKFILE specifiers in the lockfile ({\"axios\":\"^1.6.0\"}) don't match specs in package.json ({\"axios\":\"^1.7.0\"})`\n\n**Exact fix**: Run `pnpm install` locally to regenerate the `pnpm-lock.yaml` file, commit the updated lockfile to your repository, and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Build script failed: yarn install --frozen-lockfile failed with exit code 1",
+    "completion": "Root-cause class: Dependency Lockfile Mismatch\n\nEvidence line: `Error: Build script failed: yarn install --frozen-lockfile failed with exit code 1`\n\nExact fix: Run `yarn install` locally to synchronize your `package.json` and regenerate the `yarn.lock` file. Commit the updated `yarn.lock` to your repository and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Build failed: yarn.lock file is out of sync with package.json",
+    "completion": "**Root-cause class**: Dependency Lockfile Mismatch\n\n**Evidence line**: `Error: Build failed: yarn.lock file is out of sync with package.json`\n\n**Exact fix**: Run `yarn install` locally to regenerate the lockfile, commit the updated `yarn.lock` file to your repository, and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Build failed. postcss-loader failed: No postcss.config.js found in the project root.",
+    "completion": "**Root-cause class**: Missing Configuration File  \n**Evidence line**: `Error: Build failed. postcss-loader failed: No postcss.config.js found in the project root.`  \n**Exact fix**: Create a `postcss.config.js` file in the project root with valid PostCSS configuration (e.g., exporting plugins like `tailwindcss` and `autoprefixer`).",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Build error: Node.js version 14 is unsupported. Please update to Node 18 or later in runtime settings.",
+    "completion": "**Root-cause class**: Unsupported Runtime Version\n**Evidence line**: `Build error: Node.js version 14 is unsupported. Please update to Node 18 or later in runtime settings.`\n**Exact fix**: Update the `engines.node` field in your `package.json` to `\"18.x\"` (or higher) and redeploy, or explicitly set the Node.js version to 18+ in your Vercel Project Settings under \"Build & Development Settings\".",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Process exited with code 1. Uncaught Exception: Error: Cannot find module 'dotenv'.",
+    "completion": "**Root-cause class**: Missing Dependency\n**Evidence line**: `Uncaught Exception: Error: Cannot find module 'dotenv'.`\n**Exact fix**: Add `dotenv` to your `package.json` dependencies by running `npm install dotenv` (or `yarn add dotenv`) locally, commit the updated `package.json` and `package-lock.json` (or `yarn.lock`) to your repository, and push to trigger a new deployment.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Build failed. Python version 3.8 is not supported by this runtime",
+    "completion": "Root-cause class: Unsupported Runtime Version\nEvidence line: `Error: Build failed. Python version 3.8 is not supported by this runtime`\nExact fix: Update the Python version to a supported release (e.g., 3.11) by modifying the environment settings in the Render dashboard, updating your `render.yaml` file, or adding a `.python-version` file to your repository root.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Missing required environment variable API_KEY for the production branch",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Error: Missing required environment variable API_KEY for the production branch`\n\n**Exact fix**: Navigate to your Vercel Project Dashboard \u2192 Settings \u2192 Environment Variables, add a new variable named `API_KEY` with your valid key value, ensure the \"Production\" environment checkbox is selected, save the changes, and redeploy the project.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Port 8080 is already in use by another process. Failed to bind port.",
+    "completion": "**Root-cause class**: Port Conflict (Application vs. Platform Runtime)\n\n**Evidence line**: `Error: Port 8080 is already in use by another process.`\n\n**Exact fix**: Modify your application code to listen on the dynamic port provided by the `PORT` environment variable instead of hardcoding `8080`.\n\n*Example (Node.js):*\n```javascript\nconst port = process.env.PORT || 8080;\napp.listen(port, () => console.log(`Listening on ${port}`));\n```\n\n*Note: On Render, the platform injects a reverse proxy that expects your app to bind to the specific random port assigned in the `PORT` env var at runtime. Hardcoding 8080 causes a collision because Render's internal agent may already be utilizing that port or expecting the app to yield to the dynamic assignment.*",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Deployment failed: Missing required environment variable 'API_KEY'.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Error: Deployment failed: Missing required environment variable 'API_KEY'.`\n\n**Exact fix**: Add the `API_KEY` variable to your project's Environment Variables in the Vercel Dashboard (Settings > Environment Variables) or include it in your `.env.local` file if building locally, then redeploy.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: failed to deploy: health check failed on /healthz",
+    "completion": "Root-cause class: Health Check Failure\nEvidence line: Error: failed to deploy: health check failed on /healthz\nExact fix: Ensure the server binds to `0.0.0.0` using the `PORT` environment variable, and implement a `GET /healthz` route that returns a `200 OK` status code within the timeout period.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Deployment failed. Your project is using an unsupported Node.js version 12.x.",
+    "completion": "**Root-cause class**: Unsupported Runtime Version\n**Evidence line**: `Error: Deployment failed. Your project is using an unsupported Node.js version 12.x.`\n**Exact fix**: Add a `engines` field to your `package.json` specifying a supported version (e.g., `\"node\": \"18.x\"`), or set the `NODE_VERSION` environment variable in your Vercel project settings to a supported version.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Invalid build output. The output directory does not contain an index.html file.",
+    "completion": "Root-cause class: Misconfigured Build Output Directory\nEvidence line: Error: Invalid build output. The output directory does not contain an index.html file.\nExact fix: Update the \"Output Directory\" setting in Vercel Project Settings (under Build & Development Settings) to match your framework's build artifact folder (e.g., `dist` for Vite, `build` for Create React App, or `.next` for Next.js).",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Deployment failed. The project is missing a root package.json file.",
+    "completion": "**Root-cause class**: Missing Configuration File  \n**Evidence line**: `Error: Deployment failed. The project is missing a root package.json file.`  \n**Exact fix**: Ensure a valid `package.json` file exists in the root directory of your repository (the same level where you run `vercel` or where the Git root is), then push the changes to trigger a new deployment.",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nBuild failed: The specified Root Directory \"frontend\" does not exist.",
+    "completion": "**Root-cause class**: Configuration Error (Invalid Root Directory)\n\n**Evidence line**: `Build failed: The specified Root Directory \"frontend\" does not exist.`\n\n**Exact fix**: Update your Vercel project settings (or `vercel.json`) to change the **Root Directory** from `frontend` to the correct folder name where your application code resides (e.g., `.` for the repository root, or the actual subfolder name), or ensure a folder named `frontend` exists at the repository root.",
+    "class": "build-command-wrong",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Invalid environment variable format: DATABASE_URL must start with postgres://",
+    "completion": "**Root-cause class**: Invalid Environment Variable Value\n\n**Evidence line**: `Error: Invalid environment variable format: DATABASE_URL must start with postgres://`\n\n**Exact fix**: Update the `DATABASE_URL` in your Vercel Project Settings (Environment Variables) to ensure the value begins with the `postgres://` protocol prefix (e.g., change `postgresql://...` or a raw IP string to `postgres://user:password@host:port/dbname`).",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nError: Node.js version 18.x is deprecated. Please upgrade to 20.x or 22.x in Project Settings.",
+    "completion": "**Root-cause class**: Deprecated Runtime Version\n**Evidence line**: `Error: Node.js version 18.x is deprecated. Please upgrade to 20.x or 22.x in Project Settings.`\n**Exact fix**: Navigate to your project's **Settings** > **Build & Development Settings** in the Vercel dashboard and change the **Node.js Version** from `18.x` to `20.x` (or `22.x`), then redeploy.",
+    "class": "node-version",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Build failed. Error: Module not found: Can't resolve 'react-dom/server'",
+    "completion": "Root-cause class: Missing Dependency\n\nEvidence line: `Error: Module not found: Can't resolve 'react-dom/server'`\n\nExact fix: Install the missing package by running `npm install react react-dom` (or `yarn add react react-dom` / `pnpm add react react-dom`). Ensure it is listed in the `dependencies` section of your `package.json` rather than `devDependencies`, then commit the updated files and redeploy.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Failed to deploy. Environment variable 'SECRET_KEY' is too long.",
+    "completion": "Root-cause class: Configuration Error (Environment Variable Size Limit)\nEvidence line: Error: Failed to deploy. Environment variable 'SECRET_KEY' is too long.\nExact fix: Reduce the `SECRET_KEY` value length in Vercel Project Settings > Environment Variables to fit within the platform's 4KB limit, or split the secret into multiple variables.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Deployment failed. The project is missing a required root-level package.json file.",
+    "completion": "**Root-cause class**: Missing Configuration File\n**Evidence line**: `Error: Deployment failed. The project is missing a required root-level package.json file.`\n**Exact fix**: Create a valid `package.json` file in the root directory of your repository (e.g., by running `npm init -y` or `yarn init` locally, committing the file, and pushing the changes).",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Could not find requirements.txt in the root directory",
+    "completion": "**Root-cause class**: Missing Dependency Manifest  \n**Evidence line**: `Error: Could not find requirements.txt in the root directory`  \n**Exact fix**: Create a `requirements.txt` file listing your Python dependencies (e.g., via `pip freeze > requirements.txt`) and ensure it is committed to the root of your Git repository before redeploying.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Failed to deploy. The project is using an unsupported Node.js version 14.x.",
+    "completion": "**Root-cause class**: Unsupported Runtime Version\n\n**Evidence line**: `Error: Failed to deploy. The project is using an unsupported Node.js version 14.x.`\n\n**Exact fix**: Update the `engines` field in your `package.json` to specify a supported Node.js version (e.g., 18.x or 20.x):\n```json\n\"engines\": {\n  \"node\": \"18.x\"\n}\n```\n*Alternatively, set the `NODE_VERSION` environment variable to `18` in your Vercel project settings.*",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Build failed: Node version mismatch. Expected 18.x, found 16.x in package.json.",
+    "completion": "**Root-cause class**: Runtime Version Mismatch\n**Evidence line**: `Build failed: Node version mismatch. Expected 18.x, found 16.x in package.json.`\n**Exact fix**: Update the `engines` field in your `package.json` to `\"node\": \"18.x\"` (or add a `.nvmrc` file containing `18`) and push the changes to trigger a new deployment.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Secret injection failed: Variable 'API_KEY' contains invalid characters. Sanitize environment values.",
+    "completion": "**Root-cause class**: Configuration Error (Invalid Environment Variable Format)\n\n**Evidence line**: `Secret injection failed: Variable 'API_KEY' contains invalid characters.`\n\n**Exact fix**: Edit the `API_KEY` value in your Render Dashboard (under Environment variables) or your `render.yaml` file to remove any whitespace, newline characters, or surrounding quotes, ensuring it contains only the raw alphanumeric secret string.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Deployment failed: Environment variable 'DATABASE_URL' is required but not defined in project settings.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n**Evidence line**: `Deployment failed: Environment variable 'DATABASE_URL' is required but not defined in project settings.`\n**Exact fix**: Navigate to your Vercel Project Dashboard \u2192 Settings \u2192 Environment Variables, add a new variable named `DATABASE_URL` with your database connection string as the value, and redeploy the project.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Environment variable error: Missing required variable `DATABASE_URL` in production scope.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n**Evidence line**: `Environment variable error: Missing required variable `DATABASE_URL` in production scope.`\n**Exact fix**: Navigate to the Vercel Dashboard > Project Settings > Environment Variables, add `DATABASE_URL` with your database connection string, ensure the \"Production\" environment checkbox is selected, and redeploy the application.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nError: Output Directory \"dist\" is empty. Check your Build Command and Output Directory settings.",
+    "completion": "**Root-cause class**: Build Output Configuration Mismatch\n\n**Evidence line**: `Error: Output Directory \"dist\" is empty.`\n\n**Exact fix**: Update your `vercel.json` (or Project Settings in the dashboard) to ensure the `outputDirectory` matches where your build tool actually generates files, or modify your `buildCommand` to output to `dist`. For example, if using Vite, ensure `vercel.json` contains:\n```json\n{\n  \"buildCommand\": \"npm run build\",\n  \"outputDirectory\": \"dist\"\n}\n```\nIf your framework outputs to a different folder (e.g., `build` or `public`), change `\"outputDirectory\": \"dist\"` to match that folder name.",
+    "class": "build-command-wrong",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nModuleNotFoundError: No module named 'fastapi'\n==> Build failed",
+    "completion": "**Root-cause class**: Missing Dependency\n**Evidence line**: `ModuleNotFoundError: No module named 'fastapi'`\n**Exact fix**: Add `fastapi` to your `requirements.txt` file (e.g., run `pip freeze > requirements.txt` locally including the installed package, or manually add a line saying `fastapi`), then commit and push the changes to trigger a new build.",
+    "class": "module-not-found",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Port binding failed: Error: listen EADDRINUSE: address already in use :::8080.",
+    "completion": "**Root-cause class**: Port Conflict (EADDRINUSE)\n\n**Evidence line**: `Error: listen EADDRINUSE: address already in use :::8080`\n\n**Exact fix**: Ensure your application code does not manually call `app.listen()` (or equivalent) on port 8080 before Render injects the `PORT` environment variable, or explicitly set your app to listen on `process.env.PORT || 8080` and verify no other process (like a cluster master or previous hot-reload instance) is holding the port. In most Render Node.js cases, this simply requires changing the listen call to:\n```javascript\nconst port = process.env.PORT || 8080;\napp.listen(port, () => console.log(`Listening on port ${port}`));\n```\n*(Note: If using a process manager like PM2 or cluster mode, ensure only one worker binds to the port, or remove manual listen calls if the framework handles it automatically upon import.)*",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Python ImportError: No module named 'gunicorn'",
+    "completion": "**Root-cause class**: Missing Dependency\n**Evidence line**: `Error: Python ImportError: No module named 'gunicorn'`\n**Exact fix**: Add `gunicorn` to your `requirements.txt` file (e.g., `echo \"gunicorn\" >> requirements.txt`) and redeploy.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nError: listen EACCES: permission denied 0.0.0.0:80",
+    "completion": "**Root-cause class**: Privileged Port Binding Error\n\n**Evidence line**: `Error: listen EACCES: permission denied 0.0.0.0:80`\n\n**Exact fix**: Change the application's listening port from `80` to a non-privileged port (e.g., `8080` or `10000`) in your code or environment variables (e.g., `PORT=8080`), as Render automatically routes external traffic from port 80/443 to your specified internal port.",
+    "class": "start-port-binding",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nBuild error: Cannot find module 'tailwindcss' Require stack: postcss.config.js",
+    "completion": "**Root-cause class**: Missing Dependency\n\n**Evidence line**: `Build error: Cannot find module 'tailwindcss' Require stack: postcss.config.js`\n\n**Exact fix**: Run `npm install tailwindcss` (or `yarn add tailwindcss` / `pnpm add tailwindcss`) locally, commit the updated `package.json` and `package-lock.json` (or equivalent lockfile), and push to trigger a new deployment.",
+    "class": "module-not-found",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: FATAL: Environment variable \"DB_HOST\" is undefined. Deployment halted during hydration phase. Define secret in project settings dashboard immediately.",
+    "completion": "**Root-cause class**: Missing Environment Variable\n**Evidence line**: `FATAL: Environment variable \"DB_HOST\" is undefined.`\n**Exact fix**: Navigate to the Vercel Project Settings > Environment Variables, add a new variable named `DB_HOST` with the correct database hostname value, and redeploy.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nKeyError: 'STRIPE_SECRET_KEY'\n  File \"app.py\", line 18, in <module>\n==> Build failed",
+    "completion": "Root-cause class: Missing Environment Variable\nEvidence line: KeyError: 'STRIPE_SECRET_KEY'\nExact fix: Go to your Render Dashboard \u2192 Environment \u2192 Add Environment Variable \u2192 Key: `STRIPE_SECRET_KEY`, Value: `[your_stripe_secret_key]`, then redeploy.",
+    "class": "missing-env-var",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Module not found: Can't resolve 'lucide-react' in '/app/src/components'",
+    "completion": "**Root-cause class**: Missing Dependency\n**Evidence line**: `Error: Module not found: Can't resolve 'lucide-react' in '/app/src/components'`\n**Exact fix**: Run `npm install lucide-react` (or `yarn add lucide-react` / `pnpm add lucide-react`) in your project root and push the updated `package.json` and `package-lock.json` (or lockfile) to trigger a new deployment.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: build failed: yarn install --frozen-lockfile failed: lockfile out of date",
+    "completion": "Root-cause class: Dependency Lockfile Mismatch\nEvidence line: `yarn install --frozen-lockfile failed: lockfile out of date`\nExact fix: Run `yarn install` locally to update the `yarn.lock` file, commit the changes, and push to your repository.",
+    "class": "lockfile-mismatch",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Docker build failed: No such file or directory: 'Dockerfile'",
+    "completion": "**Root-cause class**: Missing Build Context File\n**Evidence line**: `Error: Docker build failed: No such file or directory: 'Dockerfile'`\n**Exact fix**: Ensure a file named exactly `Dockerfile` (case-sensitive, no extension) exists in the root directory of your connected Git repository branch.",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Missing required environment variable 'DATABASE_URL' in build step. Process exited with code 1.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Error: Missing required environment variable 'DATABASE_URL' in build step.`\n\n**Exact fix**: Add the `DATABASE_URL` key and its corresponding value in the Vercel Project Settings under **Environment Variables**, ensuring it is enabled for the **Build** environment, then redeploy.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Runtime. ImportError: No module named 'psycopg2'. Ensure the database driver is installed.",
+    "completion": "**Root-cause class**: Missing Dependency (Python Database Driver)\n\n**Evidence line**: `Runtime. ImportError: No module named 'psycopg2'. Ensure the database driver is installed.`\n\n**Exact fix**: Add `psycopg2-binary` (or `psycopg2`) to your `requirements.txt` file and redeploy.\n```text\n# requirements.txt\npsycopg2-binary==2.9.9\n```\n*(Note: On Vercel's serverless Python runtime, `psycopg2-binary` is generally preferred over `psycopg2` to avoid compilation errors related to missing system libraries like `libpq`.)*",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Build failed. Node.js version 14 is no longer supported. Upgrade to 18.",
+    "completion": "**Root-cause class**: Unsupported Runtime Version\n**Evidence line**: `Error: Build failed. Node.js version 14 is no longer supported. Upgrade to 18.`\n**Exact fix**: Update your `vercel.json` (or `package.json` engines field) to set `\"nodeVersion\": \"18.x\"` or configure the project in the Vercel Dashboard to use Node.js 18.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nnpm error code EUSAGE\nnpm error `npm ci` can only install packages when your package.json and package-lock.json are in sync.",
+    "completion": "**Root-cause class**: Dependency Lockfile Mismatch\n\n**Evidence line**: `npm error `npm ci` can only install packages when your package.json and package-lock.json are in sync.`\n\n**Exact fix**: Run `npm install` locally to regenerate the `package-lock.json` file so it matches your current `package.json`, commit the updated lockfile to your repository, and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Deployment error: Environment variable DATABASE_URL is not defined in this project scope.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Deployment error: Environment variable DATABASE_URL is not defined in this project scope.`\n\n**Exact fix**: Navigate to your Vercel Project Dashboard \u2192 Settings \u2192 Environment Variables, add a new variable named `DATABASE_URL` with your database connection string as the value, ensure it is enabled for the relevant environment (Production/Preview/Development), and redeploy the project.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json",
+    "completion": "**Root-cause class**: Lockfile Mismatch (Dependency Drift)\n\n**Evidence line**: `ERR_PNPM_OUTDATED_LOCKFILE Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up to date with package.json`\n\n**Exact fix**: Run `pnpm install` locally to regenerate the lockfile, commit the updated `pnpm-lock.yaml` to your repository, and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Failed to compile. Module not found: Error: Can't resolve 'lucide-react' in '/app/components/Icon.tsx'",
+    "completion": "**Root-cause class**: Missing Dependency\n\n**Evidence line**: `Module not found: Error: Can't resolve 'lucide-react' in '/app/components/Icon.tsx'`\n\n**Exact fix**: Run `npm install lucide-react` (or `yarn add lucide-react` / `pnpm add lucide-react`) in your project root and push the updated `package.json` and `package-lock.json` (or equivalent) to trigger a new deployment.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Build failed: Node.js version 14 is end-of-life. Update your runtime settings.",
+    "completion": "**Root-cause class**: Deprecated Runtime Version\n**Evidence line**: `Build failed: Node.js version 14 is end-of-life. Update your runtime settings.`\n**Exact fix**: Update the `engines` field in your `package.json` to a supported version (e.g., `\"node\": \"18.x\"`) or set the `NODE_VERSION` environment variable to `18` (or higher) in your Vercel project settings.",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Crash: Signal SIGSEGV received. Segmentation fault in native C++ addon during initialization.",
+    "completion": "Root-cause class: Native Module Architecture Mismatch\nEvidence line: Crash: Signal SIGSEGV received. Segmentation fault in native C++ addon during initialization.\nExact fix: Remove committed native binaries from version control (e.g., using `git rm -r --cached node_modules`), add `node_modules` and other compiled files (like `.node` or `.so`) to `.gitignore`, and ensure your Render build command reinstalls dependencies to compile them for the server's architecture using the Node.js version specified in your `package.json` `engines` field.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: FATAL: Could not find a valid build command in render.yaml or dashboard settings.",
+    "completion": "**Root-cause class**: Configuration Error (Missing Build Command)\n\n**Evidence line**: `FATAL: Could not find a valid build command in render.yaml or dashboard settings.`\n\n**Exact fix**: Add a `buildCommand` field to your `render.yaml` file (e.g., `buildCommand: npm install && npm run build`) or manually enter a valid build command in the \"Build Command\" field within the Render Dashboard settings for this service.",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Service crash: Uncaught exception. Error: listen EACCES: permission denied 0.0.0.0:80.",
+    "completion": "**Root-cause class**: Privileged Port Binding Error\n\n**Evidence line**: `Error: listen EACCES: permission denied 0.0.0.0:80.`\n\n**Exact fix**: Change the application's listening port from `80` to a non-privileged port (e.g., `10000` or `3000`) in your code or `PORT` environment variable, as Render (and most Linux containers) restricts binding to ports below 1024. Render will automatically route external traffic from port 80/443 to your specified internal port.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Build error: Environment variable 'DATABASE_URL' is required but was not provided in the project settings.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Build error: Environment variable 'DATABASE_URL' is required but was not provided in the project settings.`\n\n**Exact fix**: Navigate to your Vercel Project Dashboard, go to **Settings** > **Environment Variables**, add a new variable named `DATABASE_URL` with your valid database connection string as the value, ensure it is enabled for the **Production** (and/or Preview/Development) environment, and then trigger a new deployment.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Failed to compile. Module not found: Error: Can't resolve 'lucide-react'.",
+    "completion": "**Root-cause class**: Missing Dependency\n\n**Evidence line**: `Module not found: Error: Can't resolve 'lucide-react'.`\n\n**Exact fix**: Run `npm install lucide-react` (or `yarn add lucide-react` / `pnpm add lucide-react`) in your project root and push the changes to trigger a new deployment.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Deployment failed. The application did not start within the 600s timeout",
+    "completion": "Root-cause class: Application Startup Timeout (Port Binding or Initialization Delay)\nEvidence line: Error: Deployment failed. The application did not start within the 600s timeout\nExact fix: Configure the application server to bind to host `0.0.0.0` (avoiding `localhost` or `127.0.0.1`) and listen on the port specified by the `PORT` environment variable. Additionally, ensure any blocking startup tasks, such as database migrations, complete within the 10-minute limit.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Build failed: Yarn lockfile corrupted. Unable to resolve dependency tree. Delete lock and reinstall.",
+    "completion": "**Root-cause class**: Dependency Lockfile Corruption\n**Evidence line**: `Build failed: Yarn lockfile corrupted. Unable to resolve dependency tree.`\n**Exact fix**: Delete the `yarn.lock` file and run `yarn install` locally to regenerate it, then commit and push the new lockfile to trigger a redeployment.",
+    "class": "lockfile-mismatch",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Deployment failed. The project is missing the required environment variable 'DATABASE_URL'.",
+    "completion": "**Root-cause class**: Missing Environment Variable\n**Evidence line**: `Error: Deployment failed. The project is missing the required environment variable 'DATABASE_URL'.`\n**Exact fix**: Add the `DATABASE_URL` key and its corresponding value in the Vercel Project Settings under the \"Environment Variables\" section, then redeploy.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Service crashed: Port 3000 is already in use. Error: listen EADDRINUSE: address already in use :::3000. Unable to start HTTP server instance.",
+    "completion": "Root-cause class: Port Binding Conflict (Hardcoded Port Configuration)\n\nEvidence line: `Error: listen EADDRINUSE: address already in use :::3000`\n\nExact fix: Replace the hardcoded port `3000` with the environment variable provided by Render (e.g., use `const port = process.env.PORT || 3000;` and ensure your server listens on `port`). Additionally, verify your Render Start Command launches only a single server process to prevent multiple instances from competing for the same port.",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Port 3000 already in use. Another process is listening. Ensure app binds to $PORT or unique ephemeral port on startup.",
+    "completion": "**Root-cause class**: Port Binding Conflict (Hardcoded Port)\n\n**Evidence line**: `Error: Port 3000 already in use. Another process is listening. Ensure app binds to $PORT or unique ephemeral port on startup.`\n\n**Exact fix**: Update your application's startup code to bind to the environment variable `process.env.PORT` (for Node.js) or `$PORT` (for other languages) instead of hardcoding `3000`.\n\n*Example for Node.js/Express:*\n```javascript\nconst port = process.env.PORT || 3000;\napp.listen(port, () => {\n  console.log(`Server running on port ${port}`);\n});\n```",
+    "class": "start-port-binding",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nValueError: DATABASE_URL environment variable not set\n==> Deploy failed",
+    "completion": "**Root-cause class**: Missing Environment Variable\n**Evidence line**: `ValueError: DATABASE_URL environment variable not set`\n**Exact fix**: In the Render dashboard, navigate to your service's **Environment** tab, add a new variable named `DATABASE_URL`, and paste your database connection string as the value.",
+    "class": "missing-env-var",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Docker build failed: COPY failed: file not found in build context. Verify Dockerfile paths.",
+    "completion": "**Root-cause class**: Missing Build Context File\n**Evidence line**: `COPY failed: file not found in build context.`\n**Exact fix**: Ensure the file path specified in the `COPY` instruction of your Dockerfile exists relative to the directory you set as the build context in your Render service settings (usually the repository root), or update the Dockerfile path to match the actual file location.",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nnpm error Invalid: lock file's react@18.2.0 does not satisfy react@19.0.0",
+    "completion": "Root-cause class: Dependency Lockfile Mismatch\nEvidence line: `npm error Invalid: lock file's react@18.2.0 does not satisfy react@19.0.0`\nExact fix: Run `npm install` locally to regenerate `package-lock.json` so it matches `package.json`, then commit and push both files together before redeploying.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Python version 3.11 not supported. Please use a supported version in runtime.txt",
+    "completion": "**Root-cause class**: Unsupported Runtime Configuration\n**Evidence line**: `Error: Python version 3.11 not supported. Please use a supported version in runtime.txt`\n**Exact fix**: Update your `runtime.txt` file to specify a supported Python version (e.g., change `3.11` to `3.10` or `3.9`, depending on Render's current supported list).",
+    "class": "node-version",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Invalid configuration. The 'distDir' specified in vercel.json is invalid",
+    "completion": "Root-cause class: Configuration Error (Invalid Build Output Path)\n\nEvidence line: `Error: Invalid configuration. The 'distDir' specified in vercel.json is invalid`\n\nExact fix: Update the `distDir` value in your `vercel.json` file to match your project's actual build output directory (e.g., `\"dist\"`, `\"build\"`, `\"out\"`, or `\"public\"`), or remove the property entirely to allow Vercel's framework auto-detection to handle the output path automatically.",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Missing environment variable 'DATABASE_URL'. Build cannot proceed without valid connection string.",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n**Evidence line**: `Error: Missing environment variable 'DATABASE_URL'.`\n**Exact fix**: Add the `DATABASE_URL` key and its valid connection string value in the Vercel Project Settings under **Environment Variables**, then redeploy.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Deployment error: Environment variable 'DATABASE_URL' is missing in production scope.",
+    "completion": "**Root-cause class**: Missing Production Environment Variable\n**Evidence line**: `Deployment error: Environment variable 'DATABASE_URL' is missing in production scope.`\n**Exact fix**: Navigate to your project settings in the Vercel Dashboard, go to the **Environment Variables** section, add `DATABASE_URL` with your database connection string, and ensure the **Production** environment checkbox is selected before saving and redeploying.",
+    "class": "missing-env-var",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nerror: lockfile had changes, but lockfile is frozen (bun install --frozen-lockfile)",
+    "completion": "**Root-cause class**: Lockfile Mismatch (Dependency Drift)\n\n**Evidence line**: `error: lockfile had changes, but lockfile is frozen (bun install --frozen-lockfile)`\n\n**Exact fix**: Run `bun install` locally to update your `bun.lockb` file, commit the updated lockfile to your repository, and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nError: Missing required environment variable: DATABASE_URL\n at validateEnv (lib/env.ts:12)\nBuild failed",
+    "completion": "**Root-cause class**: Missing Environment Variable Configuration\n\n**Evidence line**: `Error: Missing required environment variable: DATABASE_URL`\n\n**Exact fix**: Add the `DATABASE_URL` key and its corresponding connection string value to the **Environment Variables** section in your Vercel Project Settings (or include it in your `.env.local` file if building locally), then redeploy.",
+    "class": "missing-env-var",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nError: listen EADDRINUSE: address already in use 127.0.0.1:3000",
+    "completion": "**Root-cause class**: Port Conflict (Address Already in Use)\n\n**Evidence line**: `Error: listen EADDRINUSE: address already in use 127.0.0.1:3000`\n\n**Exact fix**: Modify your application code to bind to the environment variable `PORT` instead of hardcoding `3000`, or ensure no other process is running on that port before starting the server.\n\n*Code example (Node.js):*\n```javascript\nconst port = process.env.PORT || 3000;\napp.listen(port, () => { ... });\n```\n\n*Note: On Vercel Serverless Functions, you generally should not manually call `listen()` at all; instead, export the request handler directly (e.g., `module.exports = app;`) and let the platform handle the binding.*",
+    "class": "start-port-binding",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nyarn install v1.22\nerror Your lockfile needs to be updated, but yarn was run with `--frozen-lockfile`.",
+    "completion": "**Root-cause class**: Dependency Lockfile Mismatch\n\n**Evidence line**: `error Your lockfile needs to be updated, but yarn was run with `--frozen-lockfile`.`\n\n**Exact fix**: Run `yarn install` locally to update your `yarn.lock` file, commit the updated file to your repository, and push the changes to trigger a new deployment.",
+    "class": "lockfile-mismatch",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Render\nLog:\nError: Port 3000 is already in use by another process. EADDRINUSE",
+    "completion": "**Root-cause class**: Port Conflict (EADDRINUSE)\n\n**Evidence line**: `Error: Port 3000 is already in use by another process. EADDRINUSE`\n\n**Exact fix**: Update your application code to bind to the dynamic port provided by the `PORT` environment variable instead of hardcoding `3000`.\n\n*Example (Node.js/Express):*\n```javascript\nconst port = process.env.PORT || 3000;\napp.listen(port, () => {\n  console.log(`Server running on port ${port}`);\n});\n```",
+    "class": "start-port-binding",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Error: Could not find 'requirements.txt' in the root directory",
+    "completion": "**Root-cause class**: Missing Dependency Manifest  \n**Evidence line**: `Error: Could not find 'requirements.txt' in the root directory`  \n**Exact fix**: Create a `requirements.txt` file in the root of your repository containing your Python dependencies (e.g., by running `pip freeze > requirements.txt` locally) and push the changes to trigger a new deployment.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Failed to resolve 'next/image' import. Ensure the package is installed in dependencies.",
+    "completion": "**Root-cause class**: Missing Dependency  \n**Evidence line**: `Error: Failed to resolve 'next/image' import. Ensure the package is installed in dependencies.`  \n**Exact fix**: Run `npm install next` (or `yarn add next` / `pnpm add next`) to ensure the `next` package, which exports `next/image`, is listed in your `package.json` dependencies, then redeploy.",
+    "class": "module-not-found",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Vercel\nLog: Error: Failed to deploy. The build output directory 'out' is empty.",
+    "completion": "**Root-cause class**: Missing Build Command or Misconfigured Output Directory  \n**Evidence line**: `Error: Failed to deploy. The build output directory 'out' is empty.`  \n**Exact fix**: Add or correct the `build` command in your `vercel.json` or framework settings to ensure it generates static files into the `out` directory (e.g., for Next.js, ensure `next build` runs and `output: 'export'` is set in `next.config.js`, or remove the custom output directory if using serverless functions).",
+    "class": "build-command-wrong",
+    "source": "similar"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\n\nPlatform: Vercel\nLog:\nModule not found: Can't resolve 'axios' in '/vercel/path0/src/lib'\nBuild failed",
+    "completion": "**Root-cause class**: Missing Dependency\n\n**Evidence line**: `Module not found: Can't resolve 'axios' in '/vercel/path0/src/lib'`\n\n**Exact fix**: Run `npm install axios` (or `yarn add axios` / `pnpm add axios`) in your project root, commit the updated `package.json` and `package-lock.json` (or equivalent), and push to trigger a new deployment.",
+    "class": "module-not-found",
+    "source": "gold"
+  },
+  {
+    "prompt": "Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.\nPlatform: Render\nLog: Build failure: Node version mismatch. Project requires Node 18, but environment provides Node 16.",
+    "completion": "**Root-cause class**: Environment Configuration Mismatch (Node.js Version)\n\n**Evidence line**: `Build failure: Node version mismatch. Project requires Node 18, but environment provides Node 16.`\n\n**Exact fix**: Add a `node-version` field to your `render.yaml` file (e.g., `node-version: 18`) or create a `.nvmrc` file in your project root containing `18` to instruct Render to use the correct Node.js version during the build process.",
+    "class": "node-version",
+    "source": "similar"
+  }
+]

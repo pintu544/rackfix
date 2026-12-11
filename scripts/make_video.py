@@ -8,7 +8,7 @@ slides=[
  ("3. Exact fix","Add variable in platform settings\nCorrect scope: Preview vs Production\nNEXT_PUBLIC_ / VITE_ prefix if browser\nRedeploy - env changes need it",10),
  ("4. Env checklist",".env.example names only, values stripped\nDATABASE_URL - named in log, check first\nNEXT_PUBLIC_API_URL - browser-exposed",10),
  ("5. Verify","Paste follow-up log:\nDeployment Ready. Production live.\n\nVerdict: resolved\n(truncated log = inconclusive, never pass)",10),
- ("Evidence, honestly","Blind-2 untouched: 12/16, 0 wrong-confident\nPost-fix blind-3: 18/18\nSignatures 34/34, TF-IDF alone 28/34\nAdaption expand ~1,000 rows in progress",10),
+ ("Evidence, honestly","Blind-2 untouched: 12/16, 0 wrong-confident\nPost-fix blind-3: 18/18\nSignatures 34/34, TF-IDF alone 28/34\nAdaption 997 rows, validator kept 103",10),
  ("Try it","pintu544.github.io/rackfix\ngithub.com/pintu544/rackfix\n\nStatic. Zero backend. Zero diagnosis API.",8),
 ]
 pathlib.Path("/tmp/rackfix-slides").mkdir(exist_ok=True)

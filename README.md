@@ -15,7 +15,7 @@ Autofix tools open PRs, but they cannot fix platform causes: a missing env var, 
 
 ## Data & Adaption (honest labels)
 - Gold: 60 hand-written reproduced incidents (6 core × 10) from documented Vercel/Render/Node error formats, sanitised, provenance per row in `data/gold.json`. Not real user logs.
-- Uploaded to Adaption first at kickoff; adapt + expand (similar rows) run started. Expanded rows are labelled expanded, never "real". Validator + seed-vs-adapted ablation reported when the download lands; if a checkpoint does not serve live diagnosis, we say so.
+- Uploaded to Adaption first at kickoff; adapt + expand succeeded with 997 rows. Validator kept 103/997 and dropped 894 (703 off-taxonomy invented classes, 188 evidence not verbatim in prompt, 3 no evidence) - see docs/adaption-validation.json. Ablation (34 cases): signatures 34/34, +seed TF-IDF 34/34, +adapted TF-IDF 34/34, adapted TF-IDF alone 23/34 vs seed alone 28/34: adapted rows did not improve the tie-break, reported as a negative result. AutoScientist attempted and blocked (997 < 1,000-row minimum, then rate limit); no checkpoint serves live diagnosis - labelled unused.
 - Blind eval: blind-1 frozen before tuning (30 cases): first pass 22/30, 1 wrong-confident, 7 abstain; after general pattern fixes 30/30 (no longer blind, reported as such). Blind-2 untouched (16 cases): 12/16, 0 wrong-confident, 4 abstain. Gold regression is not a headline number.
 
 ## Run

@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error": "RateLimitError: Error code: 429 - {'statusCode': 429, 'error': 'Too Many Requests', 'message': 'Rate limit exceeded for autoscientist requests. Retry after 3346 seconds.'}",
+  "note": "997 rows < 1000 minimum; augmentation attempt also recorded"
+}

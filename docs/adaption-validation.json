@@ -1,0 +1,23 @@
+{
+  "total": 997,
+  "kept": 103,
+  "dropped_total": 894,
+  "dropped": {
+    "off_taxonomy_class": 703,
+    "evidence_not_in_prompt": 188,
+    "no_evidence": 3
+  },
+  "per_class": {
+    "start-port-binding": 16,
+    "build-command-wrong": 15,
+    "node-version": 17,
+    "lockfile-mismatch": 13,
+    "module-not-found": 20,
+    "missing-env-var": 22
+  },
+  "per_source": {
+    "gold": 28,
+    "similar": 75
+  },
+  "note": "Expand invented many off-taxonomy classes; validator keeps only rows mapping to the 6 core classes with evidence verbatim in prompt. Expanded rows labelled expanded, never real."
+}

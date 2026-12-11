@@ -18,8 +18,18 @@
     "wrong_confident": 6,
     "abstained": 0
   },
-  "adapted_rows": 0,
-  "sig_plus_adapted_tfidf": null,
-  "adapted_tfidf_only": null,
+  "adapted_rows": 103,
+  "sig_plus_adapted_tfidf": {
+    "correct": 34,
+    "total": 34,
+    "wrong_confident": 0,
+    "abstained": 0
+  },
+  "adapted_tfidf_only": {
+    "correct": 23,
+    "total": 34,
+    "wrong_confident": 11,
+    "abstained": 0
+  },
   "note": "blind2+blind3; blind2 patterns were generalised after its first pass (12/16 untouched), so this is not a pristine blind number. Untouched blind2 = 12/16, 0 wrong-confident."
 }
