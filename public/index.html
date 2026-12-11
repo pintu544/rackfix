@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RackFix — paste a failed deploy log, get the exact fix</title>
+<meta name="description" content="Browser-only deploy log diagnosis. No account, no token, log never leaves your device.">
+<style>
+:root{--bg:#0b0f14;--panel:#111827;--panel2:#0f172a;--line:#1f2937;--text:#e5e7eb;--muted:#94a3b8;--accent:#22c55e;--amber:#f59e0b;--red:#ef4444;--blue:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:28px;letter-spacing:-.5px}h1 span{color:var(--accent)}
+.pill{border:1px solid #14532d;background:#052e16;color:#86efac;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:16px}
+textarea{width:100%;min-height:220px;background:#020617;color:#e2e8f0;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5}
+textarea.small{min-height:110px}
+button{background:var(--accent);color:#052e16;border:0;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:#1e293b;color:#cbd5e1;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer;font-weight:600}
+.verdict{display:inline-block;padding:5px 11px;border-radius:999px;font-weight:800;font-size:13px}
+.supported{background:#052e16;color:#86efac}.needs-a-check{background:#451a03;color:#fcd34d}.outside-scope{background:#1e293b;color:#cbd5e1}
+pre{background:#020617;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.55}
+mark{background:#7f1d1d;color:#fecaca;padding:0 3px;border-radius:3px}
+.evidence{border-left:3px solid var(--accent);padding:8px 12px;background:#052e16;margin:10px 0;font-family:ui-monospace,monospace;font-size:13px;word-break:break-word}
+ol{line-height:1.65;color:#dbe4f0}.muted{color:var(--muted);font-size:13.5px;line-height:1.6}
+select,input[type=text]{background:#020617;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+footer{color:var(--muted);font-size:13px;padding:24px;text-align:center;line-height:1.7}
+a{color:var(--blue)}
+</style></head><body>
+<header><div><h1>Rack<span>Fix</span></h1><p class="sub">Paste a failed deploy log → root cause, evidence line, exact fix. Developer Tools &amp; Infra · Rack It Up 2026</p></div>
+<div class="pill">🔒 Logs stay in your browser — no account, no token, no upload</div></header>
+<main>
+<div class="grid">
+<section class="card"><h2>1 · Paste the failed log</h2>
+<div class="chips" id="chips"></div>
+<textarea id="log" placeholder="Paste Vercel / Render / Node build or runtime log here…" aria-label="Deployment log"></textarea>
+<div class="row"><button id="diagnose">Diagnose</button><button class="ghost" id="clear">Clear</button><span class="muted" id="timing"></span></div>
+<h2 style="margin-top:18px">Redacted view (secrets masked before anything else)</h2>
+<pre id="redacted">—</pre></section>
+
+<section class="card"><h2>2 · Diagnosis</h2><div id="result"><p class="muted">No diagnosis yet. Try a sample chip — including the fake-secret one — then check your browser Network panel: diagnosis makes zero requests.</p></div>
+<div class="row"><button class="ghost" id="copy" disabled>Copy redacted Markdown report</button><span class="muted" id="copied"></span></div>
+</section>
+</div>
+
+<div class="grid" style="margin-top:18px">
+<section class="card"><h2>3 · Environment checklist</h2>
+<p class="muted">Paste <code>.env.example</code> — values are stripped immediately, only names are kept. RackFix checks them against the log evidence and your target.</p>
+<textarea id="env" class="small" placeholder="DATABASE_URL=&#10;NEXT_PUBLIC_API_URL=&#10;STRIPE_SECRET_KEY=" aria-label="env example"></textarea>
+<div class="row"><select id="target"><option>Vercel Production</option><option>Vercel Preview</option><option>Render</option></select>
+<button id="envcheck">Build checklist</button></div><div id="envresult"></div></section>
+
+<section class="card"><h2>4 · Verify the fix</h2>
+<p class="muted">Applied the fix and redeployed? Paste the follow-up log. “Resolved” needs the original cause gone <em>and</em> an explicit success marker — a truncated log is inconclusive, never a pass.</p>
+<textarea id="follow" class="small" placeholder="Paste follow-up deploy log…" aria-label="Follow-up log"></textarea>
+<div class="row"><button id="verify">Verify</button></div><div id="verifyresult"></div></section>
+</div>
+
+<section class="card" style="margin-top:18px"><h2>Evidence, honestly labelled</h2>
+<div id="evidence"><p class="muted">Loading results card…</p></div>
+<p class="muted">Method: signature scorer first; TF-IDF nearest-neighbour over the gold example set breaks ties on ambiguous logs. Abstention (“outside-scope”) is a valid outcome — RackFix would rather say it does not know than invent a fix. Gold rows are hand-written reproduced patterns from documented platform/Node error formats, sanitised — never presented as real user logs. Expanded rows are labelled expanded, never “real”.</p>
+</section>
+</main>
+<footer>RackFix · built during Rack It Up 2026 (11–13 Dec) · <a href="https://github.com/pintu544/rackfix">github.com/pintu544/rackfix</a><br>Static site. Diagnosis, redaction, checklist and verification all run client-side.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const CLASSES={
+"missing-env-var":{tier:"core",title:"Missing environment variable",patterns:[/KeyError/i,/os\.environ/i,/\b[A-Z][A-Z0-9_]{2,} not set\b/i,/missing (required )?environment variable/i,/environment variable .* (is )?(not set|missing|required)/i,/\b[A-Z][A-Z0-9_]{2,} is not defined\b/,/(NEXT_PUBLIC|VITE)_[A-Z_]+ is not defined/i,/KeyError:?\s*['"][A-Z_]+/i,/env(ironment)? variable .* not (set|provided|found)/i,/missing env var/i,/\b[A-Z][A-Z0-9_]{2,} (is )?undefined\b/,/validation failed: [A-Z_]+: Required/i],fix:["Open the platform Environment settings (Vercel: Project → Settings → Environment Variables; Render: Service → Environment).","Add the named variable for the correct scope — Preview and Production are separate on Vercel.","If browser code reads it, the name needs the NEXT_PUBLIC_ (Next.js) or VITE_ (Vite) prefix, and the value must be safe to expose.","Redeploy. Env changes never apply to an existing deployment."]},
+"node-version":{tier:"core",title:"Wrong Node.js version",patterns:[/engine "node" is incompatible/i,/EBADENGINE/i,/Unsupported Node\.js version/i,/Node\.js version .* deprecated/i,/fetch is not defined/i,/structuredClone is not defined/i,/ERR_REQUIRE_ESM/i,/SyntaxError: Unexpected token[\s\S]{0,120}Node\.js v1[246]/i,/optional chaining/i],fix:["Check the required version in the error (engines field).","Pin it: set engines.node in package.json and add a matching .nvmrc.","Select the same major version in platform settings.","Redeploy and confirm the build log prints the new Node version."]},
+"lockfile-mismatch":{tier:"core",title:"Lockfile out of sync",patterns:[/lockfile.*(not up to date|needs to be updated|out of sync|frozen)/i,/package-lock\.json are (not )?in sync/i,/are not in sync/i,/ERR_PNPM_OUTDATED_LOCKFILE/i,/frozen-lockfile/i,/does not satisfy/i,/lock file's .* does not satisfy/i],fix:["Locally, run the same package manager CI uses: npm install, pnpm install, or yarn install.","Commit package.json and the lockfile together — never one without the other.","Redeploy; frozen/ci installs should now pass."]},
+"module-not-found":{tier:"core",title:"Module not found",patterns:[/Module not found/i,/Cannot find module/i,/MODULE_NOT_FOUND/i,/ModuleNotFoundError/i,/Can't resolve/i,/Failed to resolve import/i,/Cannot find package/i],fix:["Check the import path and exact casing — Linux deploy filesystems are case-sensitive, macOS/Windows often are not.","Confirm the package is in dependencies (not only devDependencies if the build/runtime needs it).","Install it and commit package.json + lockfile.","For @/ alias errors, confirm the alias is configured for the build tool, not only the editor."]},
+"build-command-wrong":{tier:"core",title:"Wrong build command / root directory",patterns:[/Missing script: "build"/i,/command not found[\s\S]{0,80}exited with 127/i,/sh:.*: command not found/i,/No Next\.js version detected/i,/Root Directory .* does not exist/i,/Output Directory .* is empty/i,/Could not open requirements file/i,/No targets specified and no makefile/i,/Missing script: "start"/i],fix:["Open package.json scripts and copy the real build command into platform settings.","If the app lives in a subfolder, set Root Directory to that folder.","Confirm Output Directory matches the framework (Next.js: default; Vite: dist).","Redeploy and watch the first build lines echo the corrected command."]},
+"start-port-binding":{tier:"core",title:"Port binding / start problem",patterns:[/No open ports detected/i,/EADDRINUSE/i,/address already in use/i,/EACCES.*permission denied.*:(80|443)/i,/expected (port from )?\$PORT/i,/EACCES.*binding to port/i,/localhost:\d+.*health check failed/i,/health check failed.*connection refused/i,/port scan timeout/i],fix:["Bind to process.env.PORT — platforms assign it; never hardcode 3000/8080.","Listen on 0.0.0.0, not localhost/127.0.0.1.","Make the start command run a long-running server (not a build or a one-off script).","Redeploy and confirm the log shows listening on the assigned port."]},
+"import-case":{tier:"secondary",title:"Import casing mismatch",patterns:[/already included file name .* differs.*casing/i,/File name differs from already included/i],fix:["Rename the file or fix the import so casing matches exactly, then redeploy."]},
+"oom":{tier:"secondary",title:"Out of memory",patterns:[/JavaScript heap out of memory/i,/ENOMEM/i,/Killed.*memory/i,/out of memory/i],fix:["Raise the build memory / instance size, or cut build memory (fewer parallel workers, NODE_OPTIONS=--max-old-space-size)."]},
+"db-connection":{tier:"secondary",title:"Database connection failed",patterns:[/ECONNREFUSED.*(5432|3306|27017)/i,/could not connect to server/i,/Connection refused.*database/i,/P1001.*database server/i],fix:["Check the database URL host/port, SSL mode required by the provider, and whether the database allows connections from the platform."]},
+"api-key-invalid":{tier:"secondary",title:"API key rejected",patterns:[/401 Unauthorized/i,/Invalid API key/i,/Incorrect API key provided/i,/authentication failed.*api/i],fix:["Re-copy the key from the provider dashboard (no quotes/spaces), confirm it is for the right environment, update platform env, redeploy."]},
+"install-fail":{tier:"secondary",title:"Dependency install failed",patterns:[/npm error code E404/i,/404 Not Found.*registry/i,/ERESOLVE.*peer dependency/i,/Could not resolve dependency/i],fix:["Check the package name/version exists; for peer conflicts align versions instead of forcing --legacy-peer-deps blindly."]},
+"permission-denied":{tier:"secondary",title:"Permission denied",patterns:[/EACCES: permission denied/i,/Permission denied \(publickey\)/i,/403 Forbidden.*registry/i],fix:["Check file executable bits, deploy keys/tokens, and registry credentials for the failing step."]}
+};
+const SAMPLES={
+"Missing env (fake secret)":"Vercel build\nError: Missing required environment variable: DATABASE_URL\nOPENAI_API_KEY=sk-proj-FAKEFAKEFAKE1234567890abcdef\n at validateEnv (lib/env.ts:12)\nBuild failed",
+"Lockfile":"npm error code EUSAGE\nnpm error `npm ci` can only install packages when your package.json and package-lock.json are in sync.",
+"Module not found":"Module not found: Can't resolve 'axios' in '/vercel/path0/src/lib'\nBuild failed",
+"Port binding":"==> No open ports detected, continuing to scan...\n==> Port scan timeout reached, no open ports detected",
+"Node version":"error @vitejs/plugin-react@5.0.0: The engine \"node\" is incompatible with this module. Expected version \"^20.19.0\". Got \"18.20.4\"",
+"Garbage":"hello world, recipe for pasta with tomatoes and basil, serves four"};
+let GOLD=[];
+fetch("gold.json").then(r=>r.json()).then(d=>{GOLD=d}).catch(()=>{});
+function redact(text){
+ let count=0;
+ const rules=[
+  [/\b(sk-(?:proj-)?[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,})\b/g,"[REDACTED-KEY]"],
+  [/\b(Bearer\s+)[A-Za-z0-9._-]{12,}/g,"$1[REDACTED]"],
+  [/((?:[A-Z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD|DATABASE_URL|_URL|DSN)[A-Z0-9_]*)\s*[:=]\s*)("[^"]+"|'[^']+'|\S+)/gi,"$1[REDACTED]"],
+  [/(postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s"']+/gi,"$1://[REDACTED]"],
+  [/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{6,}\b/g,"[REDACTED-JWT]"]];
+ let out=text;
+ for(const [re,rep] of rules){out=out.replace(re,(...a)=>{count++;return rep.replace("$1",a[1]||"")})}
+ return {text:out,count};
+}
+function tokens(s){return s.toLowerCase().match(/[a-z0-9_]+/g)||[]}
+function tfidfTieBreak(log, tied){
+ if(!GOLD.length) return null;
+ const docs=GOLD.map(g=>tokens(g.prompt)); const df={};
+ docs.forEach(d=>[...new Set(d)].forEach(t=>df[t]=(df[t]||0)+1));
+ const idf=t=>Math.log((docs.length+1)/((df[t]||0)+1))+1;
+ const vec=d=>{const v={};d.forEach(t=>v[t]=(v[t]||0)+idf(t));const n=Math.sqrt(Object.values(v).reduce((a,b)=>a+b*b,0))||1;for(const k in v)v[k]/=n;return v};
+ const q=vec(tokens(log)); let best={};
+ GOLD.forEach((g,i)=>{if(!tied.includes(g.class))return;const v=vec(docs[i]);let s=0;for(const k in q)if(v[k])s+=q[k]*v[k];if(!best[g.class]||s>best[g.class])best[g.class]=s});
+ const ranked=Object.entries(best).sort((a,b)=>b[1]-a[1]);
+ return ranked.length?{class:ranked[0][0],score:ranked[0][1]}:null;
+}
+let last=null;
+function diagnose(raw){
+ const t0=performance.now(); const red=redact(raw); const text=red.text;
+ const scored=Object.entries(CLASSES).map(([cls,def])=>{
+   let score=0,evidence=null;
+   for(const p of def.patterns){const m=text.match(p);if(m){score+=2;if(!evidence){const line=text.split("\n").find(l=>p.test(l));evidence=(line||m[0]).trim()}}}
+   return {cls,def,score,evidence};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ let verdict,top=null,tieNote="";
+ if(!raw.trim()||!scored.length){verdict="outside-scope"}
+ else{
+   const tied=scored.filter(x=>x.score===scored[0].score);
+   top=scored[0];
+   if(tied.length>1){const tb=tfidfTieBreak(text,tied.map(x=>x.cls));if(tb){top=scored.find(x=>x.cls===tb.class);tieNote=`Tie between ${tied.map(x=>x.cls).join(", ")} broken by TF-IDF nearest neighbour over gold examples (cosine ${tb.score.toFixed(3)}).`}}
+   verdict=(top.score>=4||scored.length===1)?"supported":"needs-a-check";
+   if(top.def.tier==="secondary"&&verdict==="supported")verdict="needs-a-check";
+ }
+ const ms=Math.max(1,Math.round(performance.now()-t0));
+ last={raw,redacted:text,redactions:red.count,verdict,top,scored,ms,tieNote};
+ return last;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(d){
+ $("redacted").innerHTML=esc(d.redacted).replace(/\[REDACTED[^\]]*\]/g,m=>"<mark>"+m+"</mark>")||"—";
+ $("timing").textContent=`${d.ms} ms · ${d.redactions} secret(s) masked · 0 network requests`;
+ $("copy").disabled=false;
+ if(d.verdict==="outside-scope"){
+   $("result").innerHTML=`<span class="verdict outside-scope">outside-scope</span><p class="muted">No known deploy-failure signature matched. RackFix abstains rather than inventing a fix. Paste more of the log (the first error line and ~20 lines around it help most), or check whether this is a deploy log at all.</p>`;return;
+ }
+ const t=d.top;
+ $("result").innerHTML=`<span class="verdict ${d.verdict}">${d.verdict}</span>
+ <h3 style="margin:12px 0 4px">${esc(t.def.title)} <code style="color:var(--blue)">${t.cls}</code> <span class="muted">(${t.def.tier} class)</span></h3>
+ <div class="evidence">${esc(t.evidence||"")}</div>
+ ${d.tieNote?`<p class="muted">${esc(d.tieNote)}</p>`:""}
+ ${d.scored.length>1?`<p class="muted">Also matched: ${d.scored.filter(x=>x!==t).map(x=>x.cls).join(", ")}</p>`:""}
+ <strong>Exact fix</strong><ol>${t.def.fix.map(f=>`<li>${esc(f)}</li>`).join("")}</ol>`;
+}
+Object.keys(SAMPLES).forEach(name=>{const b=document.createElement("button");b.className="chip";b.textContent=name;b.onclick=()=>{$("log").value=SAMPLES[name];render(diagnose(SAMPLES[name]))};$("chips").appendChild(b)});
+$("diagnose").onclick=()=>render(diagnose($("log").value));
+$("clear").onclick=()=>{$("log").value="";$("result").innerHTML="<p class='muted'>Cleared.</p>";$("redacted").textContent="—";$("copy").disabled=true;last=null};
+$("copy").onclick=async()=>{
+ if(!last)return;const d=last;
+ const md=`# RackFix report\n\n- Verdict: **${d.verdict}**${d.top?`\n- Class: \`${d.top.cls}\` (${d.top.def.title})\n- Evidence: ${d.top.evidence}`:""}\n- Secrets masked: ${d.redactions}\n\n## Fix\n${d.top?d.top.def.fix.map((f,i)=>`${i+1}. ${f}`).join("\n"):"No known signature matched — abstained."}\n\n## Redacted log\n\`\`\`\n${d.redacted}\n\`\`\`\n\n## Agent fix prompt\nFix this deployment failure (${d.top?d.top.cls:"unknown"}). Evidence: ${d.top?d.top.evidence:"none"}. Do not invent environment values; list exactly which platform settings I must check.`;
+ await navigator.clipboard.writeText(md);$("copied").textContent="Copied ✓";
+};
+$("envcheck").onclick=()=>{
+ const names=$("env").value.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("#")).map(l=>l.split("=")[0].trim()).filter(Boolean);
+ const log=last?last.redacted:"";const target=$("target").value;
+ if(!names.length){$("envresult").innerHTML="<p class='muted'>No variable names found.</p>";return}
+ const rows=names.map(n=>{
+   const inLog=log.includes(n);const browser=/^(NEXT_PUBLIC_|VITE_)/.test(n);
+   const note=inLog?"Named in the failed log — check this one first.":browser?"Browser-exposed prefix: value ships to clients, keep it non-secret.":"Not named in log: confirm it exists in target scope.";
+   return `<tr><td><code>${esc(n)}</code></td><td>${inLog?"⚠️ in log":"—"}</td><td>${esc(note)}</td></tr>`}).join("");
+ $("envresult").innerHTML=`<p class="muted">Target: <strong>${esc(target)}</strong>. Values were stripped; only ${names.length} name(s) kept. After adding/changing any variable, redeploy — existing deployments do not pick up env changes. Incomplete evidence means “check”, never “this is definitely missing”.</p><table><tr><th>Variable</th><th>Log</th><th>Check</th></tr>${rows}</table>`;
+};
+$("verify").onclick=()=>{
+ const follow=$("follow").value;const red=redact(follow).text;
+ if(!last||!last.top){$("verifyresult").innerHTML="<p class='muted'>Diagnose the original log first.</p>";return}
+ const d2=diagnose(follow); // note: replaces last; restore original below
+ const origClass=window._origClass||last.top.cls;
+ const success=/\b(Ready|Deployment completed|Deploy succeeded|Build succeeded|successfully deployed|live at|Your service is live)\b/i.test(red);
+ let verdict,why;
+ if(d2.top&&d2.top.cls===origClass){verdict="same";why="The original failure class is still present with matching evidence."}
+ else if(d2.top){verdict="new";why=`Original cause is gone, but a different failure appeared: ${d2.top.cls}.`}
+ else if(success){verdict="resolved";why="Original cause absent and an explicit success marker is present."}
+ else{verdict="inconclusive";why="No original error, but also no explicit success marker — the log may be truncated. Not counted as resolved."}
+ $("verifyresult").innerHTML=`<p><span class="verdict ${verdict==="resolved"?"supported":verdict==="inconclusive"?"needs-a-check":"outside-scope"}">${verdict}</span></p><p class="muted">${esc(why)}</p>`;
+};
+$("diagnose").addEventListener("click",()=>{if(last&&last.top)window._origClass=last.top.cls});
+fetch("results.json").then(r=>r.json()).then(r=>{
+ $("evidence").innerHTML=`<table>
+ <tr><th>Blind set (frozen before tuning)</th><td>${r.blind.correct}/${r.blind.total} correct · ${r.blind.wrong_confident} wrong-confident · ${r.blind.abstained} abstained</td></tr>
+ <tr><th>Gold set</th><td>${r.gold.rows} hand-written reproduced incidents (6 core classes × 10)</td></tr>
+ <tr><th>Adaption</th><td>${esc(r.adaption.summary)}</td></tr>
+ <tr><th>Ablation</th><td>${esc(r.ablation)}</td></tr></table>`;
+}).catch(()=>{$("evidence").innerHTML="<p class='muted'>Results card not published yet — blind eval and Adaption run are in progress. No numbers are claimed until they exist.</p>"});
+</script></body></html>

@@ -1,0 +1,455 @@
+prompt,completion
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: Missing required environment variable: DATABASE_URL
+ at validateEnv (lib/env.ts:12)
+Build failed","Class: missing-env-var
+Evidence: Error: Missing required environment variable: DATABASE_URL
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: NEXT_PUBLIC_SUPABASE_URL is not defined
+Failed to compile
+Collecting page data ...","Class: missing-env-var
+Evidence: Error: NEXT_PUBLIC_SUPABASE_URL is not defined
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+KeyError: 'STRIPE_SECRET_KEY'
+  File ""app.py"", line 18, in <module>
+==> Build failed","Class: missing-env-var
+Evidence: KeyError: 'STRIPE_SECRET_KEY'
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error: environment variable JWT_SECRET is required but was not provided
+Node.js v20.11.0","Class: missing-env-var
+Evidence: Error: environment variable JWT_SECRET is required but was not provided
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+TypeError: Cannot read properties of undefined (reading 'startsWith')
+process.env.OPENAI_API_KEY is undefined
+Build error occurred","Class: missing-env-var
+Evidence: TypeError: Cannot read properties of undefined (reading 'startsWith')
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+panic: missing env var REDIS_URL
+==> Exited with status 1","Class: missing-env-var
+Evidence: panic: missing env var REDIS_URL
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: Missing RESEND_API_KEY. Set it in your environment.
+Generating static pages (3/12) failed","Class: missing-env-var
+Evidence: Error: Missing RESEND_API_KEY. Set it in your environment.
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+ValueError: DATABASE_URL environment variable not set
+==> Deploy failed","Class: missing-env-var
+Evidence: ValueError: DATABASE_URL environment variable not set
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+[Error] Env var validation failed: MONGODB_URI: Required
+ at createEnv","Class: missing-env-var
+Evidence: [Error] Env var validation failed: MONGODB_URI: Required
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error: No value found for config key 'AWS_SECRET_ACCESS_KEY' (environment variable missing)","Class: missing-env-var
+Evidence: Error: No value found for config key 'AWS_SECRET_ACCESS_KEY' (environment variable missing)
+Fix: Add the named variable in the platform Environment settings for the correct scope (Preview/Production), check NEXT_PUBLIC_/VITE_ prefix for browser use, then redeploy — env changes do not apply to existing deployments."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+error @vitejs/plugin-react@5.0.0: The engine ""node"" is incompatible with this module. Expected version ""^20.19.0 || >=22.12.0"". Got ""18.20.4""","Class: node-version
+Evidence: error @vitejs/plugin-react@5.0.0: The engine ""node"" is incompatible with this module. Expected version ""^20.19.0 || >=22.12.0"". Got ""18.20.4""
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+error next@15.2.0: The engine ""node"" is incompatible. Expected "">=18.18.0"". Got ""16.20.2""","Class: node-version
+Evidence: error next@15.2.0: The engine ""node"" is incompatible. Expected "">=18.18.0"". Got ""16.20.2""
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+SyntaxError: Unexpected token '??=' 
+Node.js v14.21.3
+Build failed","Class: node-version
+Evidence: SyntaxError: Unexpected token '??=' 
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+npm WARN EBADENGINE Unsupported engine { package: 'prisma@6.0.0', required: { node: '>=18.18' }, current: { node: 'v16.20.0' } }","Class: node-version
+Evidence: npm WARN EBADENGINE Unsupported engine { package: 'prisma@6.0.0', required: { node: '>=18.18' }, current: { node: 'v16.20.0' } }
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: Node.js version 18.x is deprecated. Please upgrade to 20.x or 22.x in Project Settings.","Class: node-version
+Evidence: Error: Node.js version 18.x is deprecated. Please upgrade to 20.x or 22.x in Project Settings.
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+ReferenceError: fetch is not defined
+Node.js v16.20.2
+==> Exited with status 1","Class: node-version
+Evidence: ReferenceError: fetch is not defined
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+error tailwindcss@4.0.0: The engine ""node"" is incompatible with this module. Expected "">=20.0.0"". Got ""18.19.0""","Class: node-version
+Evidence: error tailwindcss@4.0.0: The engine ""node"" is incompatible with this module. Expected "">=20.0.0"". Got ""18.19.0""
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+SyntaxError: Cannot use import statement outside a module
+Node.js v12.22.9","Class: node-version
+Evidence: SyntaxError: Cannot use import statement outside a module
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Unsupported Node.js version: v18.17.0. Next.js requires >=18.18.0","Class: node-version
+Evidence: Unsupported Node.js version: v18.17.0. Next.js requires >=18.18.0
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error [ERR_REQUIRE_ESM]: require() of ES Module not supported
+Node.js v16.14.0","Class: node-version
+Evidence: Error [ERR_REQUIRE_ESM]: require() of ES Module not supported
+Fix: Pin the Node version the project needs: set engines.node in package.json (and .nvmrc), choose the same major version in platform settings, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+npm error code EUSAGE
+npm error `npm ci` can only install packages when your package.json and package-lock.json are in sync.","Class: lockfile-mismatch
+Evidence: npm error code EUSAGE
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+error Your lockfile needs to be updated, but yarn was run with `--frozen-lockfile`.","Class: lockfile-mismatch
+Evidence: error Your lockfile needs to be updated, but yarn was run with `--frozen-lockfile`.
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+ERR_PNPM_OUTDATED_LOCKFILE Cannot install with ""frozen-lockfile"" because pnpm-lock.yaml is not up to date with package.json","Class: lockfile-mismatch
+Evidence: ERR_PNPM_OUTDATED_LOCKFILE Cannot install with ""frozen-lockfile"" because pnpm-lock.yaml is not up to date with package.json
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+npm error Invalid: lock file's react@18.2.0 does not satisfy react@19.0.0","Class: lockfile-mismatch
+Evidence: npm error Invalid: lock file's react@18.2.0 does not satisfy react@19.0.0
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+error: lockfile had changes, but lockfile is frozen (bun install --frozen-lockfile)","Class: lockfile-mismatch
+Evidence: error: lockfile had changes, but lockfile is frozen (bun install --frozen-lockfile)
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+npm ci failed: package-lock.json and package.json are out of sync. Missing: zod@3.23.8 from lock file","Class: lockfile-mismatch
+Evidence: npm ci failed: package-lock.json and package.json are out of sync. Missing: zod@3.23.8 from lock file
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+ERR_PNPM_LOCKFILE_CONFIG_MISMATCH Cannot proceed with the frozen installation. The current ""patchedDependencies"" configuration doesn't match","Class: lockfile-mismatch
+Evidence: ERR_PNPM_LOCKFILE_CONFIG_MISMATCH Cannot proceed with the frozen installation. The current ""patchedDependencies"" configuration doesn't match
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+yarn install v1.22
+error Your lockfile needs to be updated, but yarn was run with `--frozen-lockfile`.","Class: lockfile-mismatch
+Evidence: yarn install v1.22
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+npm error `npm ci` can only install when package.json and package-lock.json are in sync. Invalid: lock file's next@14.2.3 does not satisfy next@15.0.0","Class: lockfile-mismatch
+Evidence: npm error `npm ci` can only install when package.json and package-lock.json are in sync. Invalid: lock file's next@14.2.3 does not satisfy next@15.0.0
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+ERR_PNPM_OUTDATED_LOCKFILE specifiers in the lockfile ({""axios"":""^1.6.0""}) don't match specs in package.json ({""axios"":""^1.7.0""})","Class: lockfile-mismatch
+Evidence: ERR_PNPM_OUTDATED_LOCKFILE specifiers in the lockfile ({""axios"":""^1.6.0""}) don't match specs in package.json ({""axios"":""^1.7.0""})
+Fix: Regenerate and commit the lockfile with the same package manager used in CI (npm install / pnpm install / yarn install locally), commit package.json + lockfile together, then redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Module not found: Can't resolve 'axios' in '/vercel/path0/src/lib'
+Build failed","Class: module-not-found
+Evidence: Module not found: Can't resolve 'axios' in '/vercel/path0/src/lib'
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error: Cannot find module 'express'
+Require stack: /opt/render/project/src/server.js
+code: 'MODULE_NOT_FOUND'","Class: module-not-found
+Evidence: Error: Cannot find module 'express'
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Module not found: Can't resolve '@/components/Navbar' in '/vercel/path0/app'","Class: module-not-found
+Evidence: Module not found: Can't resolve '@/components/Navbar' in '/vercel/path0/app'
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+ModuleNotFoundError: No module named 'fastapi'
+==> Build failed","Class: module-not-found
+Evidence: ModuleNotFoundError: No module named 'fastapi'
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Failed to compile. ./src/App.tsx Module not found: Can't resolve 'react-router-dom'","Class: module-not-found
+Evidence: Failed to compile. ./src/App.tsx Module not found: Can't resolve 'react-router-dom'
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dotenv' imported from /opt/render/project/index.js","Class: module-not-found
+Evidence: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dotenv' imported from /opt/render/project/index.js
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Module not found: Can't resolve './utils/formatDate' in '/vercel/path0/lib'","Class: module-not-found
+Evidence: Module not found: Can't resolve './utils/formatDate' in '/vercel/path0/lib'
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+ImportError: cannot import name 'Flask' from 'flask' (unknown location)","Class: module-not-found
+Evidence: ImportError: cannot import name 'Flask' from 'flask' (unknown location)
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Build error: Cannot find module 'tailwindcss' Require stack: postcss.config.js","Class: module-not-found
+Evidence: Build error: Cannot find module 'tailwindcss' Require stack: postcss.config.js
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error: Cannot find module '/opt/render/project/dist/index.js' code: 'MODULE_NOT_FOUND'","Class: module-not-found
+Evidence: Error: Cannot find module '/opt/render/project/dist/index.js' code: 'MODULE_NOT_FOUND'
+Fix: Check the import path and casing, confirm the package is in dependencies (not only devDependencies if needed at runtime/build), install it, commit package.json + lockfile, redeploy."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+sh: line 1: vite: command not found
+Error: Command ""npm run build"" exited with 127","Class: build-command-wrong
+Evidence: sh: line 1: vite: command not found
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+==> Running build command 'npm run build'...
+npm error Missing script: ""build""","Class: build-command-wrong
+Evidence: ==> Running build command 'npm run build'...
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: No Next.js version detected. Make sure your package.json has ""next"" in dependencies. Root Directory may be wrong.","Class: build-command-wrong
+Evidence: Error: No Next.js version detected. Make sure your package.json has ""next"" in dependencies. Root Directory may be wrong.
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+bash: ./build.sh: No such file or directory
+==> Build failed","Class: build-command-wrong
+Evidence: bash: ./build.sh: No such file or directory
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: Command ""yarn build"" exited with 1
+error Command ""build"" not found.","Class: build-command-wrong
+Evidence: Error: Command ""yarn build"" exited with 1
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+==> Running build command 'pip install -r requirements.txt'...
+ERROR: Could not open requirements file: [Errno 2] No such file or directory","Class: build-command-wrong
+Evidence: ==> Running build command 'pip install -r requirements.txt'...
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Build failed: The specified Root Directory ""frontend"" does not exist.","Class: build-command-wrong
+Evidence: Build failed: The specified Root Directory ""frontend"" does not exist.
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+npm error Missing script: ""start""
+==> Exited with status 1","Class: build-command-wrong
+Evidence: npm error Missing script: ""start""
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: Output Directory ""dist"" is empty. Check your Build Command and Output Directory settings.","Class: build-command-wrong
+Evidence: Error: Output Directory ""dist"" is empty. Check your Build Command and Output Directory settings.
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+make: *** No targets specified and no makefile found. Stop.
+==> Build failed","Class: build-command-wrong
+Evidence: make: *** No targets specified and no makefile found. Stop.
+Fix: Set the platform Build Command to the project's real build script (check package.json scripts), set Root Directory if the app is in a subfolder, and confirm the output directory matches the framework."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+==> No open ports detected, continuing to scan...
+==> Port scan timeout reached, no open ports detected","Class: start-port-binding
+Evidence: ==> No open ports detected, continuing to scan...
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error: listen EADDRINUSE: address already in use :::3000","Class: start-port-binding
+Evidence: Error: listen EADDRINUSE: address already in use :::3000
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+==> Detected service running on port 3000, but expected $PORT (10000)","Class: start-port-binding
+Evidence: ==> Detected service running on port 3000, but expected $PORT (10000)
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: listen EADDRINUSE: address already in use 127.0.0.1:3000","Class: start-port-binding
+Evidence: Error: listen EADDRINUSE: address already in use 127.0.0.1:3000
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Server listening on http://localhost:8080
+==> No open ports detected on 0.0.0.0","Class: start-port-binding
+Evidence: Server listening on http://localhost:8080
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error: listen EACCES: permission denied 0.0.0.0:80","Class: start-port-binding
+Evidence: Error: listen EACCES: permission denied 0.0.0.0:80
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+==> Your service is live but returning 502. No open ports detected, continuing to scan","Class: start-port-binding
+Evidence: ==> Your service is live but returning 502. No open ports detected, continuing to scan
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Vercel
+Log:
+Error: listen EADDRINUSE: address already in use :::8080","Class: start-port-binding
+Evidence: Error: listen EADDRINUSE: address already in use :::8080
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+App bound to 127.0.0.1:5000 only; platform health check failed: connection refused","Class: start-port-binding
+Evidence: App bound to 127.0.0.1:5000 only; platform health check failed: connection refused
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."
+"Diagnose this failed deployment log. Reply with the root-cause class, the evidence line, and the exact fix.
+
+Platform: Render
+Log:
+Error: Port 3000 is already in use by another process. EADDRINUSE","Class: start-port-binding
+Evidence: Error: Port 3000 is already in use by another process. EADDRINUSE
+Fix: Bind to the platform-provided PORT (process.env.PORT) on 0.0.0.0, do not hardcode 3000/localhost, and make sure the start command actually starts a long-running server."

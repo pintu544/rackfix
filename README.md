@@ -1,0 +1,25 @@
+# RackFix
+
+Paste a failed deploy log, get the root cause, the evidence line, and the exact fix — **in your browser**. No account, no token, no repo connection; the log never leaves the device. Built solo during Rack It Up 2026 (11–13 Dec, Developer Tools & Infra).
+
+## Why
+Autofix tools open PRs, but they cannot fix platform causes: a missing env var, the wrong scope/prefix, a lockfile that was never committed, a port binding. Chatbots require pasting secrets into a chat and give no verification. RackFix redacts secrets client-side first, diagnoses against a fixed taxonomy, abstains when it does not know, and verifies the next deploy.
+
+## Features
+- Client-side secret redaction (one path feeds evidence view + exported report), highlighted masks
+- 6 core classes deep (missing-env-var, node-version, lockfile-mismatch, module-not-found, build-command-wrong, start-port-binding) + 6 secondary signature-only classes; verdict supported / needs-a-check / outside-scope — no fake confidence %
+- Signature scorer primary; TF-IDF nearest-neighbour over gold examples breaks ties
+- Environment checklist from `.env.example` (values stripped, names only; scope/prefix/redeploy checks)
+- Fix-verification loop: resolved / new / same / inconclusive (truncated log is never a pass)
+- Copyable redacted Markdown report with an agent fix-prompt section
+
+## Data & Adaption (honest labels)
+- Gold: 60 hand-written reproduced incidents (6 core × 10) from documented Vercel/Render/Node error formats, sanitised, provenance per row in `data/gold.json`. Not real user logs.
+- Uploaded to Adaption first at kickoff; adapt + expand (similar rows) run started. Expanded rows are labelled expanded, never "real". Validator + seed-vs-adapted ablation reported when the download lands; if a checkpoint does not serve live diagnosis, we say so.
+- Blind eval: blind-1 frozen before tuning (30 cases): first pass 22/30, 1 wrong-confident, 7 abstain; after general pattern fixes 30/30 (no longer blind, reported as such). Blind-2 untouched (16 cases): 12/16, 0 wrong-confident, 4 abstain. Gold regression is not a headline number.
+
+## Run
+Static site: open `public/index.html` via any static server. `node scripts/eval.mjs` runs the blind eval. `python3 scripts/generate_gold.py` regenerates gold data.
+
+## Architecture
+Single static page, zero backend, zero diagnosis API — the privacy promise has no exception. Deploy: Netlify static.

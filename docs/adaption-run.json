@@ -1,0 +1,53 @@
+{
+  "gold_rows": 60,
+  "target_total": 1000,
+  "upload": {
+    "dataset_id": "b50c4f49-fd95-45ba-a6e3-dee0163108cd",
+    "status": "pending"
+  },
+  "dataset_id": "b50c4f49-fd95-45ba-a6e3-dee0163108cd",
+  "import_status": {
+    "dataset_id": "b50c4f49-fd95-45ba-a6e3-dee0163108cd",
+    "status": "awaiting_input",
+    "row_count": 60,
+    "progress": null,
+    "error_data": null
+  },
+  "estimate": {
+    "run_id": null,
+    "dataset_id": null,
+    "estimated_minutes": 23.0,
+    "estimated_credits_consumed": 11.0,
+    "estimate": true,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 23,
+    "estimatedCreditsConsumed": 11,
+    "blueprint": null,
+    "multimodalPricingApplied": false
+  },
+  "adapt": {
+    "run_id": "dataset-60841401-9c59-41bc-97c1-ba777863d15a-1796992349659",
+    "dataset_id": "60841401-9c59-41bc-97c1-ba777863d15a",
+    "estimated_minutes": 23.0,
+    "estimated_credits_consumed": 11.0,
+    "estimate": false,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 23,
+    "estimatedCreditsConsumed": 11,
+    "blueprint": null,
+    "multimodalPricingApplied": false
+  },
+  "status": {
+    "dataset_id": "b50c4f49-fd95-45ba-a6e3-dee0163108cd",
+    "status": "running",
+    "row_count": 60,
+    "progress": {
+      "percent": 0,
+      "processed_rows": 0,
+      "total_rows": 60
+    },
+    "error_data": null
+  }
+}

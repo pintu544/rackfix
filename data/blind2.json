@@ -1,0 +1,18 @@
+[
+{"log":"Error: process.env.MAPBOX_TOKEN is empty, map cannot initialise","expected":"missing-env-var"},
+{"log":"RuntimeError: SECRET_KEY must be set before starting gunicorn","expected":"missing-env-var"},
+{"log":"[warn] VITE_API_BASE is undefined in production build","expected":"missing-env-var"},
+{"log":"error nuxt@3: engine node incompatible, wanted >=18, got 16.15.0","expected":"node-version"},
+{"log":"SyntaxError: Unexpected reserved word at top-level await, Node.js v14.17.0","expected":"node-version"},
+{"log":"pnpm: ERR_PNPM_OUTDATED_LOCKFILE, cannot install frozen","expected":"lockfile-mismatch"},
+{"log":"npm ci: Invalid lock file does not satisfy react@19","expected":"lockfile-mismatch"},
+{"log":"Cannot find package 'pg' imported from server.mjs","expected":"module-not-found"},
+{"log":"Module not found: Can't resolve './Header' in app/components","expected":"module-not-found"},
+{"log":"Build command failed: Missing script: \"build\" in package.json","expected":"build-command-wrong"},
+{"log":"Error: Output Directory \"out\" is empty, check build settings","expected":"build-command-wrong"},
+{"log":"listen EADDRINUSE: address already in use :::10000","expected":"start-port-binding"},
+{"log":"No open ports detected on Render, scan timeout","expected":"start-port-binding"},
+{"log":"Quarterly sales report: revenue up 12 percent in the north region","expected":"outside-scope"},
+{"log":"Deployment Ready. Production: https://shop.example.com","expected":"outside-scope"},
+{"log":"Warning: image optimisation skipped for large PNG assets","expected":"outside-scope"}
+]

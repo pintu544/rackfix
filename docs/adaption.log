@@ -1,0 +1,12 @@
+dataset_id b50c4f49-fd95-45ba-a6e3-dee0163108cd
+status 0 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'pending', 'row_count': None, 'progress': None, 'error_data': None}
+status 1 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'awaiting_input', 'row_count': 60, 'progress': None, 'error_data': None}
+estimate {'run_id': None, 'dataset_id': None, 'estimated_minutes': 23.0, 'estimated_credits_consumed': 11.0, 'estimate': True, 'multimodal_pricing_applied': False, 'credit_multiplier': None, 'estimatedMinutes': 23, 'estimatedCreditsConsumed': 11, 'blueprint': None, 'multimodalPricingApplied': False}
+adapt {'run_id': 'dataset-60841401-9c59-41bc-97c1-ba777863d15a-1796992349659', 'dataset_id': '60841401-9c59-41bc-97c1-ba777863d15a', 'estimated_minutes': 23.0, 'estimated_credits_consumed': 11.0, 'estimate': False, 'multimodal_pricing_applied': False, 'credit_multiplier': None, 'estimatedMinutes': 23, 'estimatedCreditsConsumed': 11, 'blueprint': None, 'multimodalPricingApplied': False}
+poll 0 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'running', 'row_count': 60, 'progress': None, 'error_data': None}
+poll 1 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'running', 'row_count': 60, 'progress': None, 'error_data': None}
+poll 2 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'running', 'row_count': 60, 'progress': None, 'error_data': None}
+poll 3 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'running', 'row_count': 60, 'progress': {'percent': 0, 'processed_rows': 0, 'total_rows': 60}, 'error_data': None}
+poll 4 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'running', 'row_count': 60, 'progress': {'percent': 0, 'processed_rows': 0, 'total_rows': 60}, 'error_data': None}
+poll 5 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'running', 'row_count': 60, 'progress': {'percent': 0, 'processed_rows': 0, 'total_rows': 60}, 'error_data': None}
+poll 6 {'dataset_id': 'b50c4f49-fd95-45ba-a6e3-dee0163108cd', 'status': 'running', 'row_count': 60, 'progress': {'percent': 0, 'processed_rows': 0, 'total_rows': 60}, 'error_data': None}
