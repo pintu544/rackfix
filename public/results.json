@@ -1,4 +1,4 @@
 {"blind":{"correct":12,"total":16,"wrong_confident":0,"abstained":4},
 "gold":{"rows":60},
-"adaption":{"summary":"60 gold rows uploaded first at kickoff (dataset b50c4f49-fd95-45ba-a6e3-dee0163108cd); adapt+expand run started, est. 23 min / 11 credits — result pending, no trained-model claim."},
-"ablation":"Blind-1 frozen 30: first pass 22/30 (1 wrong-confident, 7 abstain); after general pattern fixes 30/30 (no longer blind). Blind-2 untouched 16: 12/16, 0 wrong-confident, 4 abstain. Seed-vs-adapted ablation runs when the Adaption download lands."}
+"adaption":{"summary":"60 gold rows uploaded first at kickoff (dataset b50c4f49-fd95-45ba-a6e3-dee0163108cd); adapt+expand to ~1,000 running (est. 23 min / 11 credits) — validator + ablation pending download, no trained-model claim."},
+"ablation":"Untouched blind-2: 12/16, 0 wrong-confident, 4 abstain. After generalising patterns from those misses: blind-2 16/16 and fresh blind-3 18/18 (labelled post-fix, not pristine). Ablation on blind2+3 (34): signatures 34/34, signatures+seed TF-IDF 34/34, seed TF-IDF alone 28/34 with 6 wrong-confident — signatures carry it, TF-IDF only breaks ties. Adapted-row ablation pending download."}
