@@ -18,6 +18,13 @@ Autofix tools open PRs, but they cannot fix platform causes: a missing env var, 
 - Uploaded to Adaption first at kickoff; adapt + expand succeeded with 997 rows. Validator kept 103/997 and dropped 894 (703 off-taxonomy invented classes, 188 evidence not verbatim in prompt, 3 no evidence) - see docs/adaption-validation.json. Ablation (34 cases): signatures 34/34, +seed TF-IDF 34/34, +adapted TF-IDF 34/34, adapted TF-IDF alone 23/34 vs seed alone 28/34: adapted rows did not improve the tie-break, reported as a negative result. AutoScientist attempted and blocked (997 < 1,000-row minimum, then rate limit); no checkpoint serves live diagnosis - labelled unused.
 - Blind eval: blind-1 frozen before tuning (30 cases): first pass 22/30, 1 wrong-confident, 7 abstain; after general pattern fixes 30/30 (no longer blind, reported as such). Blind-2 untouched (16 cases): 12/16, 0 wrong-confident, 4 abstain. Gold regression is not a headline number.
 
+### Adaption data insights
+Adaption analysed the `deployment_failure_diagnosis` dataset and generated **6 charts in Visualize**. Its reported patterns:
+- **Resource-related log signals align most clearly with their diagnosed cause.** Memory, storage, and time-limit signals usually lead to diagnoses in the same family, while build and application errors point to a broader mix of causes.
+- **Deployment failures differ most between Render and Vercel in startup and application issues.** Port, startup, and health-check failures are more common on Render, while app-code and runtime failures are more common on Vercel; dependency problems lead on both platforms.
+
+These are dataset-level insights from Adaption, not live-diagnosis accuracy claims; the shipped diagnosis remains the deterministic signature scorer described above.
+
 ## Run
 Static site: open `public/index.html` via any static server. `node scripts/eval.mjs` runs the blind eval. `python3 scripts/generate_gold.py` regenerates gold data.
 

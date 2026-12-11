@@ -11,6 +11,8 @@ RackFix: paste a failed deploy log, get the root cause, the evidence line, and t
 
 Data, honestly: 60 hand-written reproduced gold incidents uploaded to Adaption first at kickoff (dataset b50c4f49-fd95-45ba-a6e3-dee0163108cd), adapt+expand toward ~1,000 rows; validator dropped-count and seed-vs-adapted ablation in repo docs. Untouched blind-2: 12/16, 0 wrong-confident, 4 abstain. Post-fix blind-3: 18/18. Ablation: signatures 34/34, TF-IDF alone 28/34. No trained-model claim unless a checkpoint serves live diagnosis.
 
+Adaption data insights: Adaption analysed the deployment_failure_diagnosis dataset and generated 6 charts in Visualize. Resource-related log signals align most clearly with their diagnosed cause — memory, storage, and time-limit signals usually lead to diagnoses in the same family, while build and application errors point to a broader mix. Deployment failures differ most between Render and Vercel in startup and application issues — port, startup, and health-check failures are more common on Render, app-code and runtime failures are more common on Vercel, and dependency problems lead on both platforms. These are dataset-level insights, not live-diagnosis accuracy claims.
+
 ## Pre-submission checklist
 - [ ] Adaption download + validator + ablation updated in README/results.json
 - [ ] AutoScientist attempt recorded (or honest unused)
