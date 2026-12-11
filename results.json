@@ -1,4 +1,15 @@
-{"blind":{"correct":12,"total":16,"wrong_confident":0,"abstained":4},
-"gold":{"rows":60},
-"adaption":{"summary":"60 gold rows uploaded first at kickoff (dataset b50c4f49-fd95-45ba-a6e3-dee0163108cd); adapt+expand to ~1,000 running (est. 23 min / 11 credits) — validator + ablation pending download, no trained-model claim."},
-"ablation":"Untouched blind-2: 12/16, 0 wrong-confident, 4 abstain. After generalising patterns from those misses: blind-2 16/16 and fresh blind-3 18/18 (labelled post-fix, not pristine). Ablation on blind2+3 (34): signatures 34/34, signatures+seed TF-IDF 34/34, seed TF-IDF alone 28/34 with 6 wrong-confident — signatures carry it, TF-IDF only breaks ties. Adapted-row ablation pending download."}
+{
+  "blind": {
+    "correct": 12,
+    "total": 16,
+    "wrong_confident": 0,
+    "abstained": 4
+  },
+  "gold": {
+    "rows": 60
+  },
+  "adaption": {
+    "summary": "60 gold uploaded first; adapt+expand succeeded 997 rows (dataset b50c4f49). Validator kept 103/997, dropped 894 (703 off-taxonomy invented classes, 188 evidence-not-in-prompt, 3 no evidence). AutoScientist attempted: blocked, 997 < 1,000-row minimum, then rate-limited - no checkpoint serves live diagnosis, labelled unused."
+  },
+  "ablation": "Untouched blind-2 12/16, 0 wrong-confident. Post-fix blind-3 18/18. Ablation 34 cases: signatures 34/34, +seed TF-IDF 34/34, +adapted TF-IDF 34/34, seed TF-IDF alone 28/34, adapted TF-IDF alone 23/34 - adapted rows did not improve tie-break; signatures carry it. Honest negative delta."
+}
